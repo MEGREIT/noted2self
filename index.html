@@ -1,0 +1,2973 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NOTED2SELF. — Chapter 01 | Quiet-Luxury Streetwear & AI Fitting Room</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-bone: #FAF9F6;
+      --bg-studio: #F2F1ED;
+      --card-grey: #F4F4F4;
+      --ink: #111111;
+      --ink-muted: #6B6A66;
+      --navy: #14213D;
+      --espresso: #3B271E;
+      --slate-footer: #1F252B;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #FFFFFF;
+      color: var(--ink);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    .font-serif-editorial { font-family: 'Cormorant Garamond', Georgia, serif; }
+    .tracking-impulse { letter-spacing: 0.14em; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    #mainNav.nav-transparent {
+      background: linear-gradient(180deg, rgba(10,10,12,0.68) 0%, rgba(10,10,12,0) 100%);
+      color: #ffffff;
+      border-bottom-color: rgba(255,255,255,0.12);
+    }
+    #mainNav.nav-transparent .logo-dark { display: none; }
+    #mainNav.nav-transparent .logo-white { display: block; }
+    #mainNav.nav-solid {
+      background: rgba(255,255,255,0.97);
+      backdrop-filter: blur(12px);
+      color: #111111;
+      border-bottom-color: rgba(17,17,17,0.08);
+    }
+    #mainNav.nav-solid .logo-dark { display: block; }
+    #mainNav.nav-solid .logo-white { display: none; }
+
+    /* Smooth Hover Mega-Menu */
+    #megaMenu {
+      opacity: 0;
+      transform: translateY(-6px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    #megaMenu.mega-open {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    /* Studio Flat-Lay Product Card Hover Swap */
+    .product-card .img-hover { opacity: 0; transition: opacity 0.35s ease; }
+    .product-card:hover .img-hover { opacity: 1; }
+    .product-card .card-actions { transform: translateY(8px); opacity: 0; transition: all 0.24s ease; }
+    .product-card:hover .card-actions { transform: translateY(0); opacity: 1; }
+
+    /* AI Fitting Stage */
+    .fitting-card {
+      background: #ffffff;
+      border-radius: 24px;
+      box-shadow: 0 8px 30px rgba(17, 17, 17, 0.045);
+    }
+    .stage-img-wrap { transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+    .loupe-ring {
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
+      transition: transform 0.25s ease;
+    }
+    .loupe-ring:hover { transform: scale(1.06); }
+
+    .accordion-body { display: none; }
+    .accordion-item.open .accordion-body { display: block; }
+    .accordion-item.open .accordion-chevron { transform: rotate(180deg); }
+
+    /* Slow Continuous Pre-Footer Editorial Slider (Join the family) */
+    @keyframes familyMarquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .family-marquee-track {
+      display: flex;
+      width: max-content;
+      animation: familyMarquee 46s linear infinite;
+    }
+    .family-marquee-track:hover {
+      animation-play-state: paused;
+    }
+
+    button { cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent; }
+    .btn-cta-light {
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.18s ease, color 0.18s ease, box-shadow 0.2s ease, border-color 0.18s ease;
+    }
+    .btn-cta-light:hover {
+      background-color: #111111;
+      color: #ffffff;
+      border-color: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(255, 255, 255, 0.22);
+    }
+    .btn-cta-light:active {
+      transform: scale(0.93) translateY(0);
+      background-color: #222222;
+      color: #ffffff;
+    }
+    .btn-cta-light .cta-arrow { transition: transform 0.2s ease; display: inline-block; }
+    .btn-cta-light:hover .cta-arrow { transform: translateX(4px); }
+
+    .btn-cta-ghost {
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.18s ease, border-color 0.18s ease;
+    }
+    .btn-cta-ghost:hover {
+      background-color: rgba(255, 255, 255, 0.24);
+      border-color: #ffffff;
+      transform: translateY(-2px);
+    }
+    .btn-cta-ghost:active {
+      transform: scale(0.93) translateY(0);
+    }
+
+    .btn-cta-dark {
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.18s ease, box-shadow 0.2s ease;
+    }
+    .btn-cta-dark:hover {
+      background-color: #27272A;
+      transform: translateY(-1.5px);
+      box-shadow: 0 8px 20px rgba(17, 17, 17, 0.18);
+    }
+    .btn-cta-dark:active {
+      transform: scale(0.94) translateY(0);
+    }
+
+    @keyframes viewFadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .view-animate { animation: viewFadeIn 0.26s ease-out; }
+  
+    /* Continuous Right-Sliding Editorial Strip Above Footer */
+    @keyframes slideRightLoop {
+      0% { transform: translateX(-50%); }
+      100% { transform: translateX(0%); }
+    }
+    .editorial-track {
+      display: flex;
+      width: max-content;
+      animation: slideRightLoop 36s linear infinite;
+      will-change: transform;
+    }
+    .editorial-slider-wrap:hover .editorial-track {
+      animation-play-state: paused;
+    }
+    .editorial-slide-card img {
+      filter: grayscale(100%) contrast(1.06);
+      transition: filter 0.45s ease, transform 0.6s ease;
+    }
+    .editorial-slide-card:hover img {
+      filter: grayscale(0%) contrast(1.02);
+      transform: scale(1.05);
+    }
+    .countdown-num { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="bg-white text-[#111111]">
+
+  <!-- ==================== 1. ANNOUNCEMENT BAR (IMPULSE) ==================== -->
+  <div id="announcementBar" class="bg-[#F4F3EE] text-[#111111] border-b border-black/5 text-[11px] tracking-[0.14em] uppercase py-2 px-4 text-center relative z-50">
+    <div class="max-w-7xl mx-auto flex items-center justify-center gap-4">
+      <button id="prevAnnouncement" aria-label="Previous announcement" class="opacity-50 hover:opacity-100 transition p-0.5">
+        <i data-lucide="chevron-left" class="w-3.5 h-3.5"></i>
+      </button>
+      <span id="announcementText" class="font-medium truncate">FREE WORLDWIDE SHIPPING ON ALL ORDERS OVER $150</span>
+      <button id="nextAnnouncement" aria-label="Next announcement" class="opacity-50 hover:opacity-100 transition p-0.5">
+        <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== 2. UTILITY BAR (IMPULSE DESKTOP) ==================== -->
+  <div id="utilityBar" class="hidden md:block bg-[#FAF9F6] border-b border-black/5 text-[11px] text-[#555450] relative z-50">
+    <div class="max-w-[1440px] mx-auto px-6 lg:px-8 h-9 flex items-center justify-between">
+      <div class="flex items-center gap-6">
+        <button data-nav-scroll="journalBlogSection" class="hover:text-black transition">Journal</button>
+        <button data-open-info="care" class="hover:text-black transition">Garment Care</button>
+        <button data-open-info="store" class="hover:text-black transition">Find a Store</button>
+        <button data-open-info="support" class="hover:text-black transition">Customer Care</button>
+        <button data-view="track" class="hover:text-black transition font-medium">Track Order</button>
+      </div>
+      <div class="flex items-center gap-5">
+        <span class="text-[10px] tracking-[0.12em] uppercase text-[#888680]">N2® — CHAPTER 01</span>
+        <div class="h-3 w-px bg-black/15"></div>
+        <select id="currencySelect" aria-label="Select currency" class="bg-transparent text-[11px] font-medium text-[#111111] focus:outline-none cursor-pointer">
+          <option value="USD">United States (USD $)</option>
+          <option value="EUR">Europe (EUR €)</option>
+          <option value="GEL">Georgia (GEL ₾)</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 3. MAIN IMPULSE NAVBAR ==================== -->
+  <header id="mainNav" class="nav-transparent sticky top-0 left-0 right-0 z-40 border-b transition-all duration-300">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-16 lg:h-[72px] flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3 md:gap-5 lg:gap-7 flex-1">
+        <button id="openMobileMenu" aria-label="Open menu" class="md:hidden p-1.5 -ml-1.5">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+        <button id="openSearchBtn" aria-label="Search" class="p-1.5 hover:opacity-70 transition">
+          <i data-lucide="search" class="w-[18px] h-[18px]"></i>
+        </button>
+        <nav class="hidden md:flex items-center gap-5 lg:gap-7 text-[11px] font-medium tracking-impulse uppercase">
+          <button data-view="collection" data-cat="ALL" class="hover:opacity-65 transition py-5">New</button>
+          <div id="clothingDropdownWrap" class="relative">
+            <button id="megaMenuTrigger" class="flex items-center gap-1 hover:opacity-65 transition py-5">
+              <span>Clothing</span>
+              <i id="megaMenuChevron" data-lucide="chevron-down" class="w-3.5 h-3.5 transition-transform duration-200"></i>
+            </button>
+          </div>
+          <button data-view="collection" data-cat="CLUB" class="hover:opacity-65 transition py-5">Club</button>
+        </nav>
+      </div>
+
+      <!-- Center: Exact NOTED2SELF. Logo -->
+      <button data-view="home" aria-label="NOTED2SELF Home" class="flex items-center justify-center shrink-0">
+        <img src="assets/logo_white.png" alt="NOTED2SELF." class="logo-white h-4 sm:h-[19px] w-auto object-contain" />
+        <img src="assets/logo_dark.png" alt="NOTED2SELF." class="logo-dark h-4 sm:h-[19px] w-auto object-contain" />
+      </button>
+
+      <!-- Right: Nav Links + AI Fitting + Cart -->
+      <div class="flex items-center justify-end gap-3 md:gap-5 lg:gap-7 flex-1">
+        <nav class="hidden md:flex items-center gap-5 lg:gap-7 text-[11px] font-medium tracking-impulse uppercase">
+          <button data-nav-scroll="lookbookSection" class="hover:opacity-65 transition">Lookbook</button>
+          <button data-nav-scroll="journalBlogSection" class="hover:opacity-65 transition">Blog</button>
+          <button id="navAiFittingBtn" class="px-3 py-1.5 rounded-full border border-black text-[10px] tracking-[0.14em] hover:bg-black hover:text-white transition">
+            AI Fitting
+          </button>
+        </nav>
+        <button data-view="login" aria-label="Account Sign In" title="Sign In / Account" class="p-1.5 hover:opacity-70 transition"><i data-lucide="user" class="w-[18px] h-[18px]"></i></button>
+        <button id="openBagBtn" aria-label="Shopping Bag" class="relative p-1.5 hover:opacity-70 transition flex items-center gap-1.5">
+          <i data-lucide="shopping-bag" class="w-[18px] h-[18px]"></i>
+          <span id="navBagCount" class="text-[11px] font-semibold">2</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Impulse Hover Mega-Menu Dropdown -->
+    <div id="megaMenu" class="absolute left-0 right-0 top-full bg-white text-[#111111] border-b border-black/10 shadow-xl z-40">
+      <div class="max-w-[1440px] mx-auto px-8 py-8 grid grid-cols-5 gap-6">
+        <button data-view="collection" data-cat="KNITWEAR" class="group text-left">
+          <div class="aspect-[3/4] overflow-hidden bg-[#F4F4F4] mb-3">
+            <img src="assets/pack_knit_navy.jpg" alt="Knitwear" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+          </div>
+          <p class="text-[11px] font-semibold tracking-impulse uppercase">Knitwear</p>
+          <p class="text-xs text-[#6B6A66] mt-0.5">480 GSM Heavyweight</p>
+        </button>
+        <button data-view="collection" data-cat="GRAPHIC" class="group text-left">
+          <div class="aspect-[3/4] overflow-hidden bg-[#F4F4F4] mb-3">
+            <img src="assets/pack_time_distorts.jpg" alt="Graphic Tees" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+          </div>
+          <p class="text-[11px] font-semibold tracking-impulse uppercase">Graphic Tees</p>
+          <p class="text-xs text-[#6B6A66] mt-0.5">Conceptual Prints</p>
+        </button>
+        <button data-view="collection" data-cat="CLUB" class="group text-left">
+          <div class="aspect-[3/4] overflow-hidden bg-[#F4F4F4] mb-3">
+            <img src="assets/pack_fig_pullover.jpg" alt="Club Series" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+          </div>
+          <p class="text-[11px] font-semibold tracking-impulse uppercase">Club Series</p>
+          <p class="text-xs text-[#6B6A66] mt-0.5">Polos &amp; Half-Zips</p>
+        </button>
+        <button data-view="collection" data-cat="BOTTOMS" class="group text-left">
+          <div class="relative aspect-[3/4] overflow-hidden bg-[#F4F4F4] mb-3">
+            <img src="assets/pack_n2_sweatpants.jpg" alt="Bottoms" class="w-full h-full object-cover transition duration-500" />
+            <img src="assets/pants_n2_back.jpg" alt="Bottoms back" class="absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+          </div>
+          <p class="text-[11px] font-semibold tracking-impulse uppercase">Bottoms</p>
+          <p class="text-xs text-[#6B6A66] mt-0.5">Wide-Leg Silhouettes</p>
+        </button>
+        <div class="bg-[#F4F4F4] rounded-xl p-5 flex flex-col justify-between">
+          <div>
+            <span class="text-[10px] font-semibold tracking-impulse uppercase text-[#6B6A66]">Interactive Studio</span>
+            <h4 class="font-serif-editorial text-2xl mt-2 leading-tight">AI Fitting Room</h4>
+            <p class="text-xs text-[#6B6A66] mt-2 leading-relaxed">Enter your body parameters, inspect macro knit details, and mix silhouettes on the hanger.</p>
+          </div>
+          <button id="megaMenuFittingBtn" class="btn-cta-dark mt-4 w-full py-2.5 rounded-full bg-[#111111] text-white text-[11px] font-medium tracking-impulse uppercase hover:bg-black/85 transition">
+            Launch Studio
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== VIEW 1: HOMEPAGE ==================== -->
+  <main id="view-home">
+    <!-- 1. Impulse Full-Bleed Responsive Video Hero (Edge-to-Edge, Zero Black Bars) -->
+    <section class="relative w-full h-[68vh] sm:h-[78vh] lg:h-[calc(100vh-68px)] min-h-[480px] max-h-[820px] -mt-16 lg:-mt-[72px] bg-black overflow-hidden">
+      <video
+        id="heroVideo"
+        src="assets/hero.mp4"
+        poster="assets/hero_poster.jpg"
+        autoplay
+        muted
+        loop
+        playsinline
+        class="absolute inset-0 w-full h-full object-cover object-center"
+      ></video>
+      <!-- Subtle Cinematic Vignette -->
+      <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-black/40 pointer-events-none"></div>
+
+
+
+      <!-- Hero Bottom Content (Exact Impulse Layout) -->
+      <div class="relative z-10 h-full max-w-[1440px] mx-auto px-5 sm:px-8 pt-20 pb-8 sm:pb-12 flex flex-col justify-end">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-5">
+          <div class="max-w-xl text-white">
+            <p class="text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-white/75 mb-2">
+              NOTED2SELF. — CHAPTER 01 / AW26
+            </p>
+            <h1 class="text-3xl sm:text-5xl lg:text-[54px] font-normal leading-[1.08] tracking-tight">
+              Easy by design.<br />Worn in silence.
+            </h1>
+            <p class="text-xs sm:text-sm text-white/80 mt-2.5 max-w-md leading-relaxed">
+              Some versions of me had to die. Heavyweight conceptual essentials and club silhouettes built for quiet presence.
+            </p>
+            <div class="mt-5 sm:mt-6 flex flex-wrap items-center gap-3">
+              <button id="heroShopChapterBtn" data-view="collection" data-cat="ALL" class="btn-cta-light px-7 py-3.5 rounded-full bg-white text-[#111111] border border-white text-[11px] font-semibold tracking-impulse uppercase inline-flex items-center gap-2">
+              <span>Shop Chapter 01</span>
+              <span class="cta-arrow">&rarr;</span>
+            </button>
+              <button id="heroAiFittingBtn" class="px-6 py-3 rounded-full bg-white/15 backdrop-blur-md text-white border border-white/35 text-[11px] font-semibold tracking-impulse uppercase hover:bg-white/25 transition flex items-center gap-2">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                <span>AI Fitting Room</span>
+              </button>
+            </div>
+          </div>
+
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. "Just arrived" Studio Flat-Lay Grid (Exact Aesthetic of Reference image_700caf.png) -->
+    <section class="max-w-[1440px] mx-auto px-4 sm:px-8 py-14 sm:py-20">
+      <div class="flex items-center justify-between mb-7">
+        <h2 class="text-2xl sm:text-3xl font-normal tracking-tight text-[#111111]">Just arrived</h2>
+        <div class="flex items-center gap-5">
+          <button data-view="collection" data-cat="ALL" class="text-[11px] font-medium tracking-[0.14em] uppercase border-b border-[#111111] pb-0.5 hover:opacity-60 transition">
+            VIEW ALL
+          </button>
+          <div class="flex items-center gap-2">
+            <button id="justArrivedPrev" aria-label="Previous items" class="w-7 h-7 rounded-full flex items-center justify-center text-[#111111] hover:bg-black/5 transition">
+              <i data-lucide="chevron-left" class="w-4 h-4"></i>
+            </button>
+            <button id="justArrivedNext" aria-label="Next items" class="w-7 h-7 rounded-full flex items-center justify-center text-[#111111] hover:bg-black/5 transition">
+              <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div id="homeEssentialsGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5"></div>
+    </section>
+
+    <!-- 3. FULL-BLEED EDGE-TO-EDGE "The new drop" Razor-Sharp 3-Column Triptych Banner -->
+    <section class="relative w-full overflow-hidden bg-[#111111]">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-0 w-full">
+        <div class="relative aspect-[4/5] md:aspect-[3/4] overflow-hidden bg-[#EFECE6]">
+          <img src="assets/polo_fig_front.jpg" alt="As Above So Below Pullover" class="w-full h-full object-cover object-center" />
+        </div>
+        <div class="relative aspect-[4/5] md:aspect-[3/4] overflow-hidden bg-[#14213D]">
+          <img src="assets/knit_navy_front.jpg" alt="Quieter Ribbed Knit" class="w-full h-full object-cover object-top" />
+        </div>
+        <div class="relative aspect-[4/5] md:aspect-[3/4] overflow-hidden bg-[#F2F1ED] hidden md:block">
+          <img src="assets/tee_n2_front.jpg" alt="N2 Embossed Heavyweight Tee" class="w-full h-full object-cover object-top" />
+        </div>
+      </div>
+      <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent pointer-events-none"></div>
+      <div class="absolute inset-x-0 bottom-8 sm:bottom-12 z-10 text-center text-white px-5">
+        <h2 class="text-3xl sm:text-5xl font-medium tracking-tight">The new drop</h2>
+        <p class="text-xs sm:text-sm text-white/85 mt-2 max-w-lg mx-auto">
+          Nine silhouettes, each with something to say. Tees, knitwear, club polos and wide-leg trousers.
+        </p>
+        <button
+          data-view="collection"
+          data-cat="ALL"
+          class="mt-5 px-7 py-2.5 rounded-full border border-white/80 text-[10px] sm:text-[11px] font-semibold tracking-[0.2em] uppercase text-white bg-black/25 backdrop-blur-xs hover:bg-white hover:text-[#111111] transition"
+        >
+          Shop The Drop
+        </button>
+      </div>
+    </section>
+
+    <!-- 4. Shop By Category (Clean #F4F4F4 Studio Flat-Lay Packshots) -->
+    <section class="max-w-[1440px] mx-auto px-4 sm:px-8 py-14 sm:py-20">
+      <div class="flex items-end justify-between mb-7">
+        <div>
+          <p class="text-[10px] tracking-[0.18em] uppercase text-[#6B6A66]">Chapter 01 Archive</p>
+          <h2 class="text-xl sm:text-2xl font-normal tracking-tight mt-1">All New Silhouettes</h2>
+        </div>
+        <button data-view="collection" data-cat="ALL" class="text-[11px] font-medium tracking-[0.14em] uppercase border-b border-[#111111] pb-0.5 hover:opacity-60 transition">
+          Explore All
+        </button>
+      </div>
+      <div id="homeAllNewGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5"></div>
+    </section>
+
+    <!-- 5. FULL-BLEED EDGE-TO-EDGE 50/50 Split Promo Banner (w-full, Zero Side Margins!) -->
+    <section id="lookbookSection" class="w-full grid grid-cols-1 md:grid-cols-2">
+      <div class="relative aspect-[4/5] sm:aspect-[5/5] overflow-hidden bg-[#141517] group">
+        <img src="assets/banner_club.jpg" alt="B$ Club Series" class="w-full h-full object-cover object-top group-hover:scale-103 transition duration-700" />
+        <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent"></div>
+        <div class="absolute bottom-8 left-6 sm:left-10 right-6 text-white">
+          <p class="text-[10px] tracking-[0.2em] uppercase text-white/80">Club Series</p>
+          <h3 class="text-2xl sm:text-3xl font-normal mt-1.5">Private habits &amp; public results.</h3>
+          <button data-view="collection" data-cat="CLUB" class="mt-4 px-5 py-2.5 rounded-full bg-white text-[#111111] text-[10px] font-semibold tracking-impulse uppercase hover:bg-[#F2F1ED] transition">
+            Shop Club Series
+          </button>
+        </div>
+      </div>
+
+      <div class="relative aspect-[4/5] sm:aspect-[5/5] overflow-hidden bg-[#141517] group">
+        <img src="assets/banner_graphic.jpg" alt="Becoming Graphic Series" class="w-full h-full object-cover object-top group-hover:scale-103 transition duration-700" />
+        <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent"></div>
+        <div class="absolute bottom-8 left-6 sm:left-10 right-6 text-white">
+          <p class="text-[10px] tracking-[0.2em] uppercase text-white/80">Conceptual Graphics</p>
+          <h3 class="text-2xl sm:text-3xl font-normal mt-1.5">I become what I leave behind.</h3>
+          <button data-view="collection" data-cat="GRAPHIC" class="mt-4 px-5 py-2.5 rounded-full bg-white text-[#111111] text-[10px] font-semibold tracking-impulse uppercase hover:bg-[#F2F1ED] transition">
+            Shop Graphics
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. HOWS®-STYLE EDITORIAL BLOG / JOURNAL SECTION (Exact Aesthetic of image_700d07.jpg) -->
+    <section id="journalBlogSection" class="w-full bg-white border-t border-b border-black/8 py-14 sm:py-20">
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-8">
+        <!-- Blog Header + Interactive Issue Switcher -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 mb-8 border-b border-black/10">
+          <div class="flex items-center gap-4">
+            <img src="assets/logo_dark.png" alt="NOTED2SELF." class="h-4 w-auto" />
+            <span class="text-[10px] tracking-[0.18em] uppercase text-[#6B6A66]">Editorial Blog &amp; Garment Notes</span>
+          </div>
+          <div id="blogTabs" class="flex flex-wrap items-center gap-2">
+            <button data-blog-idx="0" class="blog-tab px-3.5 py-1.5 rounded-full text-[10px] font-semibold tracking-[0.14em] uppercase bg-[#111111] text-white transition">01 / Quieter Knit</button>
+            <button data-blog-idx="1" class="blog-tab px-3.5 py-1.5 rounded-full text-[10px] font-semibold tracking-[0.14em] uppercase bg-[#F4F4F4] text-[#111111] hover:bg-black/10 transition">02 / Lucky Club</button>
+            <button data-blog-idx="2" class="blog-tab px-3.5 py-1.5 rounded-full text-[10px] font-semibold tracking-[0.14em] uppercase bg-[#F4F4F4] text-[#111111] hover:bg-black/10 transition">03 / Essence Tee</button>
+          </div>
+          <span class="hidden lg:inline text-[10px] tracking-[0.18em] uppercase text-[#6B6A66]">NOTED2SELF.CO</span>
+        </div>
+
+        <!-- 3-Column Editorial Spec-Sheet Spread (Clean Responsive on Mobile, Tablet & Desktop) -->
+        <div id="blogSpreadContent" class="grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 lg:gap-10 items-center">
+          <!-- Center Portrait (First on Mobile/Tablet, Center on Desktop) -->
+          <div class="order-1 md:col-span-6 lg:order-2 lg:col-span-4 flex justify-center">
+            <div class="w-full max-w-[400px] aspect-[3/4] overflow-hidden bg-[#F4F4F4]">
+              <img id="blogCenterImg" src="assets/knit_navy_front.jpg" alt="Editorial Portrait" class="w-full h-full object-cover" />
+            </div>
+          </div>
+
+          <!-- Right Story & Swatches (Second on Mobile/Tablet beside Portrait, Right on Desktop) -->
+          <div class="order-2 md:col-span-6 lg:order-3 lg:col-span-4 lg:border-l lg:border-black/15 lg:pl-8 flex flex-col justify-center">
+            <h3 id="blogStoryTitle" class="text-sm font-bold tracking-[0.08em] uppercase text-[#111111]">NOTED2SELF® — QUIETER RIBBED KNIT</h3>
+            <p id="blogStoryBody" class="text-[11px] text-[#444340] uppercase tracking-[0.06em] leading-[1.7] mt-3">
+              BUILT IN 480 GSM HEAVYWEIGHT ORGANIC COTTON — A QUIET ARCHITECTURAL SHELTER DESIGNED FOR THOSE WHO STOP NEEDING TO BE UNDERSTOOD. FINISHED WITH A RAW-EDGE STITCHED BACK MANIFESTO.
+            </p>
+            <div class="mt-5">
+              <p class="text-[10px] font-bold tracking-[0.14em] uppercase text-[#111111]">COLOR</p>
+              <p id="blogColorLabels" class="text-[10px] tracking-[0.1em] uppercase text-[#6B6A66] mt-1">DEEP NAVY / OBSIDIAN / WARM BONE</p>
+              <div id="blogColorDots" class="flex items-center gap-2.5 mt-2.5"></div>
+            </div>
+            <button id="blogCtaBtn" data-open-product="quieter-knit" class="mt-6 self-start px-5 py-2.5 rounded-full bg-[#111111] text-white text-[10px] font-semibold tracking-impulse uppercase hover:bg-black/85 transition">
+              Try In AI Fitting Room &rarr;
+            </button>
+          </div>
+
+          <!-- Technical Specs + 3 Compact Macro Thumbnails (Clean Horizontal Strip on Mobile/Tablet, Left Col on Desktop) -->
+          <div class="order-3 md:col-span-12 lg:order-1 lg:col-span-4 border-t border-black/10 pt-6 lg:border-t-0 lg:pt-0 flex flex-col lg:flex-row gap-5 lg:gap-4 items-stretch lg:items-center">
+            <div class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-4 lg:gap-5 text-left lg:text-right flex-1 lg:pr-2">
+              <div class="bg-[#FAF9F6] lg:bg-transparent p-3.5 lg:p-0 rounded-xl lg:rounded-none">
+                <p class="text-[10px] font-bold tracking-[0.14em] uppercase text-[#111111]">MATERIAL:</p>
+                <p id="blogMaterial" class="text-[11px] text-[#555450] leading-relaxed mt-1">480 GSM Heavyweight Organic Cotton Ribbed Knit.</p>
+              </div>
+              <div class="bg-[#FAF9F6] lg:bg-transparent p-3.5 lg:p-0 rounded-xl lg:rounded-none">
+                <p class="text-[10px] font-bold tracking-[0.14em] uppercase text-[#111111]">DETAILS:</p>
+                <p id="blogDetails" class="text-[11px] text-[#555450] leading-relaxed mt-1">Raw-Edge Stitched Back Quote Patch, Cream N2 Embroidery.</p>
+              </div>
+              <div class="bg-[#FAF9F6] lg:bg-transparent p-3.5 lg:p-0 rounded-xl lg:rounded-none">
+                <p class="text-[10px] font-bold tracking-[0.14em] uppercase text-[#111111]">SIZE:</p>
+                <p id="blogSize" class="text-[11px] text-[#555450] leading-relaxed mt-1">XS &nbsp; S &nbsp; M &nbsp; L &nbsp; XL<br />Boxy Dropped Shoulder</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 6B. LIVE ARCHIVE SALE COUNTDOWN BANNER (Exact Reference Design) -->
+    <section id="dropCountdownSection" class="bg-[#0E0E0F] text-white w-full border-y border-white/10">
+      <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-14 py-12 sm:py-16 flex flex-col md:flex-row md:items-center justify-between gap-8">
+        <div>
+          <h2 class="text-3xl sm:text-[42px] lg:text-[48px] font-normal tracking-[-0.025em] leading-[1.1] text-white">
+            Archive sale, live now
+          </h2>
+          <button
+            data-view="collection"
+            data-cat="ALL"
+            class="mt-6 px-8 py-3 rounded-full border border-white/85 text-white text-[11px] font-medium tracking-[0.16em] uppercase hover:bg-white hover:text-[#0E0E0F] transition"
+          >
+            EXPLORE
+          </button>
+        </div>
+
+        <!-- 4 Rounded Dark Charcoal Live Countdown Tiles -->
+        <div class="grid grid-cols-4 gap-2.5 sm:gap-3.5 w-full md:w-auto max-w-sm md:max-w-none">
+          <div class="bg-[#222224] rounded-[10px] py-4 sm:py-5 px-3 sm:px-6 sm:min-w-[94px] flex flex-col items-center justify-center">
+            <div id="cdDays" class="countdown-num text-2xl sm:text-[34px] font-normal leading-none text-white">28</div>
+            <div class="text-[9px] sm:text-[10px] tracking-[0.18em] uppercase text-white/85 mt-2">DAYS</div>
+          </div>
+          <div class="bg-[#222224] rounded-[10px] py-4 sm:py-5 px-3 sm:px-6 sm:min-w-[94px] flex flex-col items-center justify-center">
+            <div id="cdHours" class="countdown-num text-2xl sm:text-[34px] font-normal leading-none text-white">02</div>
+            <div class="text-[9px] sm:text-[10px] tracking-[0.18em] uppercase text-white/85 mt-2">HOURS</div>
+          </div>
+          <div class="bg-[#222224] rounded-[10px] py-4 sm:py-5 px-3 sm:px-6 sm:min-w-[94px] flex flex-col items-center justify-center">
+            <div id="cdMinutes" class="countdown-num text-2xl sm:text-[34px] font-normal leading-none text-white">49</div>
+            <div class="text-[9px] sm:text-[10px] tracking-[0.18em] uppercase text-white/85 mt-2">MIN</div>
+          </div>
+          <div class="bg-[#222224] rounded-[10px] py-4 sm:py-5 px-3 sm:px-6 sm:min-w-[94px] flex flex-col items-center justify-center">
+            <div id="cdSeconds" class="countdown-num text-2xl sm:text-[34px] font-normal leading-none text-white">06</div>
+            <div class="text-[9px] sm:text-[10px] tracking-[0.18em] uppercase text-white/85 mt-2">SEC</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. FULL-BLEED Architectural Campaign Banner -->
+    <section class="w-full bg-[#0E0F11] text-white">
+      <div class="grid grid-cols-1 lg:grid-cols-12 items-center">
+        <div class="lg:col-span-6 px-6 sm:px-12 lg:px-20 py-14 sm:py-20">
+          <p class="text-[10px] tracking-[0.22em] uppercase text-white/55">Surrealist Monograph — Note № 02</p>
+          <h2 class="font-serif-editorial text-4xl sm:text-5xl lg:text-6xl leading-[1.06] mt-4">
+            Time distorts everything except essence.
+          </h2>
+          <p class="text-xs sm:text-sm text-white/70 mt-5 max-w-md leading-relaxed">
+            Printed in high-density monochrome on 320 GSM combed organic cotton. Designed with an architectural boxy shoulder drop that holds its form season after season.
+          </p>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <button data-open-product="time-distorts-tee" class="px-6 py-3 rounded-full bg-white text-[#111111] text-[11px] font-semibold tracking-impulse uppercase hover:bg-white/90 transition">
+              View Essence Tee
+            </button>
+            <button data-view="collection" data-cat="GRAPHIC" class="px-6 py-3 rounded-full border border-white/25 text-white text-[11px] font-medium tracking-impulse uppercase hover:border-white transition">
+              Explore Graphic Edit
+            </button>
+          </div>
+        </div>
+        <div class="lg:col-span-6 h-[380px] sm:h-[480px] lg:h-[580px] overflow-hidden bg-[#17181B]">
+          <img src="assets/banner_essence.jpg" alt="Time Distorts Essence" class="w-full h-full object-cover object-center" />
+        </div>
+      </div>
+    </section>
+
+    <!-- 8A. ITEM OF THE WEEK SECTION (Matching image_70db40.jpg) -->
+    <section class="max-w-[1440px] mx-auto px-4 sm:px-8 py-16 sm:py-24 bg-[#FAF9F6]">
+      <h2 class="text-3xl sm:text-4xl font-normal tracking-tight mb-8">
+        Item of the <span class="font-serif-editorial italic text-[1.12em]">week</span>
+      </h2>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+        <!-- Left 7 Cols: Dual Studio Photo Carousel -->
+        <div class="lg:col-span-7 relative">
+          <div class="grid grid-cols-2 gap-3 sm:gap-4">
+            <div class="aspect-[4/5] bg-[#EFECE6] overflow-hidden">
+              <img id="iotwImgLeft" src="assets/knit_navy_patch.jpg" alt="Item of the week detail" class="w-full h-full object-cover" />
+            </div>
+            <div class="aspect-[4/5] bg-[#EFECE6] overflow-hidden">
+              <img id="iotwImgRight" src="assets/knit_navy_front.jpg" alt="Item of the week main" class="w-full h-full object-cover object-top" />
+            </div>
+          </div>
+          <button id="iotwPrevBtn" aria-label="Previous photo" class="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-md bg-white/95 shadow-md flex items-center justify-center hover:bg-[#111111] hover:text-white transition">
+            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+          </button>
+          <button id="iotwNextBtn" aria-label="Next photo" class="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-md bg-white/95 shadow-md flex items-center justify-center hover:bg-[#111111] hover:text-white transition">
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <!-- Right 5 Cols: Quick Purchase Panel -->
+        <div class="lg:col-span-5 lg:pl-4">
+          <p class="text-xs font-semibold tracking-[0.14em] uppercase text-[#111111]">QUIETER RIBBED KNIT</p>
+          <div class="flex items-center gap-1.5 mt-1.5 text-xs text-[#111111]">
+            <span>&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            <span class="text-[#6B6A66]">(18)</span>
+          </div>
+          <div class="flex items-baseline gap-2.5 mt-2 pb-5 border-b border-black/10">
+            <span id="iotwPrice" class="text-sm font-semibold text-[#111111]">$220</span>
+            <span class="text-[10px] tracking-[0.12em] uppercase text-[#6B6A66]">TAXES INCLUDED.</span>
+          </div>
+
+          <div class="mt-5">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-[10px] font-semibold tracking-[0.14em] uppercase text-[#111111]">SIZE <span id="iotwSizeLabel" class="font-normal text-[#6B6A66]">L</span></span>
+              <button data-open-info="care" class="text-[10px] tracking-[0.12em] uppercase underline underline-offset-4 text-[#555450] hover:text-black">SIZE GUIDE</button>
+            </div>
+            <div id="iotwSizes" class="flex items-center gap-2">
+              <button data-iotw-size="XS" class="iotw-sz w-9 h-9 border border-black/20 text-[11px] font-medium hover:border-black transition">XS</button>
+              <button data-iotw-size="S" class="iotw-sz w-9 h-9 border border-black/20 text-[11px] font-medium hover:border-black transition">S</button>
+              <button data-iotw-size="M" class="iotw-sz w-9 h-9 border border-black/20 text-[11px] font-medium hover:border-black transition">M</button>
+              <button data-iotw-size="L" class="iotw-sz w-9 h-9 border border-black bg-[#111111] text-white text-[11px] font-medium transition">L</button>
+              <button data-iotw-size="XL" class="iotw-sz w-9 h-9 border border-black/20 text-[11px] font-medium hover:border-black transition">XL</button>
+            </div>
+          </div>
+
+          <div class="mt-5">
+            <span class="text-[10px] font-semibold tracking-[0.14em] uppercase text-[#111111] block mb-2">COLOR <span id="iotwColorLabel" class="font-normal text-[#6B6A66]">DEEP NAVY</span></span>
+            <div class="flex items-center gap-2.5">
+              <button data-iotw-color="Deep Navy" class="iotw-col w-6 h-6 rounded-full border-2 border-[#111111] p-0.5"><span class="block w-full h-full rounded-full bg-[#14213D]"></span></button>
+              <button data-iotw-color="Obsidian Black" class="iotw-col w-6 h-6 rounded-full border border-black/20 p-0.5"><span class="block w-full h-full rounded-full bg-[#111111]"></span></button>
+              <button data-iotw-color="Warm Bone" class="iotw-col w-6 h-6 rounded-full border border-black/20 p-0.5"><span class="block w-full h-full rounded-full bg-[#EDE9DF]"></span></button>
+            </div>
+          </div>
+
+          <div class="mt-6 flex items-center gap-3">
+            <div class="flex items-center border border-black/15 rounded-full h-11 px-2 bg-white">
+              <button id="iotwQtyDec" class="w-7 h-7 text-xs hover:bg-black/5 rounded-full">&minus;</button>
+              <span id="iotwQtyVal" class="w-7 text-center text-xs font-medium">1</span>
+              <button id="iotwQtyInc" class="w-7 h-7 text-xs hover:bg-black/5 rounded-full">+</button>
+            </div>
+            <button id="iotwAddBtn" class="flex-1 h-11 rounded-full bg-[#111111] text-white text-[11px] font-semibold tracking-[0.16em] uppercase hover:bg-black/85 transition">
+              Add to cart
+            </button>
+          </div>
+          <button id="iotwBuyNowBtn" class="mt-3 w-full h-11 rounded-full border border-black/25 bg-white text-[#111111] text-[11px] font-semibold tracking-[0.16em] uppercase hover:border-black transition">
+            Buy it now
+          </button>
+          <div class="mt-4 text-center">
+            <button data-open-product="quieter-knit" class="text-[10px] font-semibold tracking-[0.16em] uppercase underline underline-offset-4 text-[#111111] hover:opacity-65 transition">
+              View product
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8B. FULL-WIDTH EDITORIAL MANIFESTO BANNER (Matching image_70dac8.jpg) -->
+    <section class="relative w-full h-[64vh] sm:h-[72vh] min-h-[420px] max-h-[680px] overflow-hidden bg-[#111214] flex items-center justify-center">
+      <img
+        src="assets/manifesto_editorial.jpg"
+        alt="NOTED2SELF Lookbook Manifesto"
+        class="absolute inset-0 w-full h-full object-cover object-center brightness-[0.72]"
+      />
+      <div class="absolute inset-0 bg-gradient-to-b from-black/35 via-black/30 to-black/55"></div>
+      <div class="relative z-10 max-w-3xl mx-auto px-6 text-center text-white">
+        <h2 class="text-2xl sm:text-4xl lg:text-[46px] font-normal leading-[1.18] tracking-tight">
+          The brand designs clothing to make<br class="hidden sm:inline" />
+          everyone feel <span class="font-serif-editorial italic font-normal text-[1.14em]">unique</span>
+        </h2>
+        <button
+          data-view="collection"
+          data-cat="ALL"
+          class="mt-7 inline-flex items-center justify-center px-8 py-2.5 rounded-full border border-white/80 text-[10px] sm:text-[11px] font-medium tracking-[0.22em] uppercase text-white bg-black/20 backdrop-blur-xs hover:bg-white hover:text-[#111111] transition duration-300"
+        >
+          LOOKBOOK
+        </button>
+      </div>
+    </section>
+
+    <!-- 8C. CLEAN 3-COLUMN BLOG SECTION (Matching image_70df01.jpg) -->
+    <section id="blogSection" class="max-w-[1440px] mx-auto px-4 sm:px-8 py-16 sm:py-24 bg-white">
+      <div class="flex items-end justify-between mb-8">
+        <h2 class="text-3xl sm:text-4xl font-normal tracking-tight text-[#111111]">Blog</h2>
+        <div class="flex items-center gap-4">
+          <button data-nav-scroll="philosophySection" class="text-[10px] font-semibold tracking-[0.16em] uppercase underline underline-offset-4 hover:opacity-65 transition">
+            Visit blog
+          </button>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+        <article class="group">
+          <div class="aspect-[4/3] overflow-hidden bg-[#EFECE6] mb-4">
+            <img src="assets/halfzip_lucky_front.jpg" alt="Inside Chapter 01" class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-700" />
+          </div>
+          <h3 class="text-base font-medium text-[#111111] leading-snug">Defying The Noise: Quiet Silhouettes For Modern Outliers</h3>
+          <p class="text-[10px] tracking-[0.14em] uppercase text-[#888680] mt-2">NOTED2SELF. STUDIO &nbsp;&middot;&nbsp; NOVEMBER 2026</p>
+          <button data-open-info="blog1" class="mt-3 text-[10px] font-semibold tracking-[0.16em] uppercase underline underline-offset-4 text-[#111111] hover:opacity-65 transition">Read more</button>
+        </article>
+
+        <article class="group">
+          <div class="aspect-[4/3] overflow-hidden bg-[#EFECE6] mb-4">
+            <img src="assets/knit_navy_patch.jpg" alt="480 GSM Craft in Portugal" class="w-full h-full object-cover object-center group-hover:scale-105 transition duration-700" />
+          </div>
+          <h3 class="text-base font-medium text-[#111111] leading-snug">480 GSM Organic Cotton: Inside Our Portuguese Atelier</h3>
+          <p class="text-[10px] tracking-[0.14em] uppercase text-[#888680] mt-2">NOTED2SELF. STUDIO &nbsp;&middot;&nbsp; NOVEMBER 2026</p>
+          <button data-open-info="blog2" class="mt-3 text-[10px] font-semibold tracking-[0.16em] uppercase underline underline-offset-4 text-[#111111] hover:opacity-65 transition">Read more</button>
+        </article>
+
+        <article class="group">
+          <div class="aspect-[4/3] overflow-hidden bg-[#EFECE6] mb-4">
+            <img src="assets/polo_bsclub_front.jpg" alt="BTS Club Series" class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-700" />
+          </div>
+          <h3 class="text-base font-medium text-[#111111] leading-snug">BTS: Private Habits &amp; Public Results Lookbook</h3>
+          <p class="text-[10px] tracking-[0.14em] uppercase text-[#888680] mt-2">NOTED2SELF. STUDIO &nbsp;&middot;&nbsp; NOVEMBER 2026</p>
+          <button data-open-info="blog3" class="mt-3 text-[10px] font-semibold tracking-[0.16em] uppercase underline underline-offset-4 text-[#111111] hover:opacity-65 transition">Read more</button>
+        </article>
+      </div>
+    </section>
+
+    <!-- 8D. FULL-WIDTH PORTUGAL PRODUCTION ATELIER MAP SECTION (Matching image_70db85.jpg) -->
+    <section class="w-full bg-white border-t border-black/8 py-14 sm:py-20">
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-8 mb-7">
+        <h2 class="text-3xl sm:text-4xl font-normal tracking-tight text-[#111111]">
+          Our <span class="font-serif-editorial italic text-[1.12em]">production atelier</span>
+        </h2>
+      </div>
+      <div class="w-full grid grid-cols-1 lg:grid-cols-12">
+        <!-- Left Slate Editorial Panel -->
+        <div class="lg:col-span-5 bg-[#2A2F33] text-white p-8 sm:p-12 flex flex-col justify-between min-h-[340px] lg:min-h-[460px]">
+          <div>
+            <p class="text-[10px] tracking-[0.22em] uppercase text-white/65">Georgian Brand &middot; Portuguese Textile Heritage</p>
+            <p class="text-sm sm:text-base text-white/90 mt-4 max-w-md leading-relaxed">
+              Conceived and designed in <strong class="text-white font-medium">Tbilisi, Georgia</strong> — engineered with heavyweight 320–500 GSM organic cotton fabrics sourced and milled in northern Portugal&rsquo;s historic textile district.
+            </p>
+            <div class="mt-6 space-y-2 text-xs text-white/80 border-t border-white/15 pt-5">
+              <p><strong class="text-white">Brand Origin:</strong> Tbilisi, Georgia</p>
+              <p><strong class="text-white">Partner Textile Mill:</strong> Barcelos &amp; Porto District, Portugal (41.5317° N, 8.6151° W)</p>
+              <p><strong class="text-white">Fabric Quality:</strong> 320–500 GSM Portuguese Organic Cotton &amp; Ribbed Knitwear</p>
+            </div>
+          </div>
+          <div class="pt-8">
+            <h3 class="text-2xl sm:text-3xl font-normal tracking-tight">
+              Georgian vision, <span class="font-serif-editorial italic text-[1.12em]">Portuguese fabric</span>
+            </h3>
+          </div>
+        </div>
+        <!-- Right Full-Bleed Interactive Leaflet Map (Esri ArcGIS Keyless Tiles) -->
+        <div class="lg:col-span-7 relative min-h-[380px] lg:min-h-[460px] bg-[#E8ECEF]">
+          <div id="portugalMap" class="w-full h-[380px] lg:h-[460px] z-10"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8E. MINIMALIST AUTO-SLIDING TESTIMONIALS WITH LOADING BAR -->
+    <section id="philosophySection" class="w-full bg-[#F8F8F8] border-t border-black/5 py-12 sm:py-16 overflow-hidden">
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-8">
+        <h2 class="text-2xl sm:text-3xl font-normal tracking-tight text-center text-[#111111] mb-8 sm:mb-10">Testimonials</h2>
+
+        <div class="overflow-hidden">
+          <div id="testimonialTrack" class="flex transition-transform duration-700 ease-out">
+            <!-- Populated immediately on Init -->
+          </div>
+        </div>
+
+        <!-- Centered Slide Controls + Auto-Filling Loading Bar -->
+        <div class="mt-8 sm:mt-10 flex items-center justify-center gap-4">
+          <button id="testiPrevBtn" aria-label="Previous testimonial" class="w-8 h-8 rounded-full border border-black/15 bg-white flex items-center justify-center hover:bg-[#111111] hover:text-white transition">
+            <i data-lucide="chevron-left" class="w-3.5 h-3.5"></i>
+          </button>
+          <div id="testimonialProgressTrack" class="w-28 h-[3px] bg-black/15 rounded-full overflow-hidden cursor-pointer">
+            <div id="testimonialProgressFill" class="h-full bg-[#111111] w-0"></div>
+          </div>
+          <button id="testiNextBtn" aria-label="Next testimonial" class="w-8 h-8 rounded-full border border-black/15 bg-white flex items-center justify-center hover:bg-[#111111] hover:text-white transition">
+            <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. Impulse 3-Column Brand Values Strip -->
+    <section class="border-t border-black/8 bg-white">
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-8 py-12 grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+        <div class="px-4">
+          <div class="w-10 h-10 rounded-full bg-[#F4F4F4] mx-auto flex items-center justify-center mb-3">
+            <i data-lucide="layers" class="w-4 h-4 text-[#111111]"></i>
+          </div>
+          <h4 class="text-xs font-semibold tracking-impulse uppercase">Heavyweight Construction</h4>
+          <p class="text-xs text-[#6B6A66] mt-1.5 leading-relaxed">Custom-milled 320–500 GSM organic cotton jersey, French terry, and ribbed knits.</p>
+        </div>
+        <div class="px-4">
+          <div class="w-10 h-10 rounded-full bg-[#F4F4F4] mx-auto flex items-center justify-center mb-3">
+            <i data-lucide="scan-line" class="w-4 h-4 text-[#111111]"></i>
+          </div>
+          <h4 class="text-xs font-semibold tracking-impulse uppercase">AI Fitting Room</h4>
+          <p class="text-xs text-[#6B6A66] mt-1.5 leading-relaxed">Input your exact measurements to preview silhouettes, inspect fabric texture, and lock your fit.</p>
+        </div>
+        <div class="px-4">
+          <div class="w-10 h-10 rounded-full bg-[#F4F4F4] mx-auto flex items-center justify-center mb-3">
+            <i data-lucide="globe" class="w-4 h-4 text-[#111111]"></i>
+          </div>
+          <h4 class="text-xs font-semibold tracking-impulse uppercase">Worldwide Express</h4>
+          <p class="text-xs text-[#6B6A66] mt-1.5 leading-relaxed">Complimentary global shipping over $150 with 30-day effortless returns.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== VIEW 2: COLLECTION / CATALOG PAGE ==================== -->
+  <section id="view-collection" class="hidden min-h-screen bg-white pb-20">
+    <div class="bg-[#111111] text-white text-center py-2.5 px-4 text-[11px] tracking-[0.16em] uppercase">
+      CHAPTER 01 — SOME VERSIONS OF ME HAD TO DIE
+    </div>
+
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-8 pt-10">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-black/10">
+        <div>
+          <button data-view="home" class="text-[11px] text-[#6B6A66] hover:text-black flex items-center gap-1 mb-2">
+            <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> Back to Home
+          </button>
+          <h1 id="collectionTitle" class="text-2xl sm:text-3xl font-normal tracking-tight">All Essentials</h1>
+        </div>
+
+        <div id="categoryFilterBar" class="flex flex-wrap items-center gap-1.5">
+          <button data-filter="ALL" class="filter-pill px-3.5 py-1.5 rounded-full text-[11px] font-medium tracking-wider uppercase bg-[#111111] text-white transition">All</button>
+          <button data-filter="KNITWEAR" class="filter-pill px-3.5 py-1.5 rounded-full text-[11px] font-medium tracking-wider uppercase bg-black/5 text-[#111111] hover:bg-black/10 transition">Knitwear</button>
+          <button data-filter="GRAPHIC" class="filter-pill px-3.5 py-1.5 rounded-full text-[11px] font-medium tracking-wider uppercase bg-black/5 text-[#111111] hover:bg-black/10 transition">Graphic Tees</button>
+          <button data-filter="CLUB" class="filter-pill px-3.5 py-1.5 rounded-full text-[11px] font-medium tracking-wider uppercase bg-black/5 text-[#111111] hover:bg-black/10 transition">Club Series</button>
+          <button data-filter="BOTTOMS" class="filter-pill px-3.5 py-1.5 rounded-full text-[11px] font-medium tracking-wider uppercase bg-black/5 text-[#111111] hover:bg-black/10 transition">Bottoms</button>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between py-4 text-xs text-[#6B6A66]">
+        <span id="collectionCount">8 products</span>
+        <div class="flex items-center gap-2">
+          <label for="sortSelect" class="uppercase text-[10px] tracking-wider">Sort by:</label>
+          <select id="sortSelect" class="bg-white border border-black/10 rounded-full px-3 py-1 text-xs text-[#111111] focus:outline-none">
+            <option value="featured">Featured</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="collectionGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5 mt-2"></div>
+    </div>
+  </section>
+
+  <!-- ==================== VIEW 3: AI FITTING ROOM PRODUCT PAGE ==================== -->
+  <section id="view-product" class="hidden min-h-screen bg-[#F2F1ED] pt-4 pb-20">
+    <div class="max-w-[1400px] mx-auto px-3 sm:px-6 lg:px-8 pt-4 sm:pt-6">
+      <!-- Studio Top Bar -->
+      <div class="flex items-center justify-between mb-5 px-1">
+        <div>
+          <h2 class="text-base sm:text-lg font-semibold tracking-tight text-[#111111]">AI Fitting room</h2>
+          <button id="fittingBackBtn" class="text-xs text-[#6B6A66] hover:text-black flex items-center gap-1 mt-0.5 transition">
+            <i data-lucide="chevron-left" class="w-3.5 h-3.5"></i> Back to store
+          </button>
+        </div>
+        <div class="hidden sm:flex items-center gap-2 bg-white px-3.5 py-1.5 rounded-full shadow-sm border border-black/5">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          <span class="text-[11px] font-medium text-[#111111]">Live Studio Preview</span>
+        </div>
+        <button id="fittingBagPill" class="px-4 py-2 rounded-full bg-white shadow-sm border border-black/5 text-xs font-medium flex items-center gap-2 hover:bg-black hover:text-white transition">
+          <i data-lucide="shopping-bag" class="w-3.5 h-3.5"></i>
+          <span>Bag (<span id="fittingBagCount">2</span>)</span>
+        </button>
+      </div>
+
+      <!-- Main AI Fitting Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-start">
+        <!-- LEFT/CENTER STAGE (7 Cols) -->
+        <div class="lg:col-span-7 flex flex-col gap-4">
+          <div class="relative bg-[#EAE9E4] rounded-[28px] overflow-hidden p-4 sm:p-6">
+            <div class="flex items-center justify-between gap-3 mb-4">
+              <div class="flex items-center gap-1 bg-white/90 backdrop-blur rounded-full p-1 shadow-sm">
+                <button id="angleFrontBtn" class="px-3 py-1 rounded-full text-[11px] font-medium bg-[#111111] text-white transition">Front</button>
+                <button id="angleBackBtn" class="px-3 py-1 rounded-full text-[11px] font-medium text-[#555450] hover:text-black transition">Back</button>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button id="zoomInBtn" aria-label="Zoom in" class="w-8 h-8 rounded-full bg-white/90 shadow-sm flex items-center justify-center hover:bg-[#111111] hover:text-white transition">
+                  <i data-lucide="zoom-in" class="w-3.5 h-3.5"></i>
+                </button>
+                <button id="zoomOutBtn" aria-label="Zoom out" class="w-8 h-8 rounded-full bg-white/90 shadow-sm flex items-center justify-center hover:bg-[#111111] hover:text-white transition">
+                  <i data-lucide="zoom-out" class="w-3.5 h-3.5"></i>
+                </button>
+                <button id="rotateAngleBtn" aria-label="Flip front and back" title="Next photo" class="w-8 h-8 rounded-full bg-white/90 shadow-sm flex items-center justify-center hover:bg-[#111111] hover:text-white transition">
+                  <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Dedicated Multi-Photo Gallery Column + Main Stage Photo + Macro Loupe -->
+            <div class="flex flex-col-reverse sm:flex-row items-center sm:items-start justify-center gap-4">
+              <div id="stageThumbStripDesktop" class="hidden sm:flex flex-col gap-2.5 shrink-0"></div>
+
+              <div class="relative flex-1 max-w-[400px] w-full">
+                <div class="relative w-full aspect-[3/4] flex items-center justify-center overflow-hidden rounded-2xl bg-[#E3E2DD] shadow-sm">
+                  <img
+                    id="stageMainImg"
+                    src="assets/knit_navy_front.jpg"
+                    alt="Selected garment"
+                    class="stage-img-wrap w-full h-full object-cover rounded-2xl"
+                  />
+                </div>
+
+                <button
+                  id="loupeBtn"
+                  title="Click to inspect macro detail"
+                  class="loupe-ring absolute top-3 right-3 z-20 w-20 h-20 sm:w-28 sm:h-28 rounded-full overflow-hidden border-[3px] border-white bg-[#111111]"
+                >
+                  <img id="stageLoupeImg" src="assets/knit_navy_detail.jpg" alt="Fabric macro detail" class="w-full h-full object-cover" />
+                  <span class="absolute bottom-1 left-1/2 -translate-x-1/2 bg-black/75 text-white text-[8px] tracking-wider uppercase px-2 py-0.5 rounded-full whitespace-nowrap">Detail</span>
+                </button>
+              </div>
+
+              <div id="stageThumbStripMobile" class="flex sm:hidden items-center justify-center gap-2.5 w-full overflow-x-auto no-scrollbar pb-1"></div>
+            </div>
+
+            <div class="flex justify-center mt-4">
+              <button id="rotate360Bar" class="px-4 py-1.5 rounded-full bg-white/90 backdrop-blur text-[11px] font-medium text-[#111111] shadow-sm hover:bg-[#111111] hover:text-white transition flex items-center gap-2">
+                <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                <span>360° Rotate View (<span id="angleLabel">Front</span>)</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Floating "On a hanger" Garment Switcher Card -->
+          <div class="fitting-card p-4 sm:p-5">
+            <div class="flex items-center justify-between gap-3 mb-3.5">
+              <div class="flex items-center gap-2">
+                <h3 class="text-sm font-semibold text-[#111111]">On a hanger</h3>
+                <span class="text-[11px] text-[#6B6A66]">Tap to try on</span>
+              </div>
+              <div class="relative w-36 sm:w-48">
+                <i data-lucide="search" class="w-3.5 h-3.5 text-[#6B6A66] absolute left-3 top-1/2 -translate-y-1/2"></i>
+                <input
+                  id="hangerSearch"
+                  type="text"
+                  placeholder="Filter pieces..."
+                  class="w-full bg-[#F2F1ED] rounded-full pl-8 pr-3 py-1.5 text-xs focus:outline-none focus:ring-1 focus:ring-black"
+                />
+              </div>
+            </div>
+            <div id="hangerCarousel" class="flex items-center gap-3 overflow-x-auto no-scrollbar pb-1"></div>
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN: Floating Parameters + Enhanced Product Purchase Card (5 Cols) -->
+        <div class="lg:col-span-5 flex flex-col gap-5">
+          <!-- Card 1: Your parameters -->
+          <div class="fitting-card p-5 sm:p-6">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="text-sm font-semibold text-[#111111]">Your parameters</h3>
+              <span id="fitRecommendBadge" class="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-[#F2F1ED] text-[#111111]">
+                Recommended: Size L
+              </span>
+            </div>
+            <div class="grid grid-cols-2 gap-3 text-xs">
+              <label class="flex items-center justify-between gap-2">
+                <span class="text-[#555450]">Chest (cm)</span>
+                <input id="paramChest" type="number" value="98" min="70" max="140" class="w-20 bg-[#F2F1ED] rounded-full py-1.5 px-3 text-center font-medium focus:outline-none focus:ring-1 focus:ring-black" />
+              </label>
+              <label class="flex items-center justify-between gap-2">
+                <span class="text-[#555450]">Waist (cm)</span>
+                <input id="paramWaist" type="number" value="80" min="55" max="130" class="w-20 bg-[#F2F1ED] rounded-full py-1.5 px-3 text-center font-medium focus:outline-none focus:ring-1 focus:ring-black" />
+              </label>
+              <label class="flex items-center justify-between gap-2">
+                <span class="text-[#555450]">Hips (cm)</span>
+                <input id="paramHips" type="number" value="96" min="75" max="140" class="w-20 bg-[#F2F1ED] rounded-full py-1.5 px-3 text-center font-medium focus:outline-none focus:ring-1 focus:ring-black" />
+              </label>
+              <label class="flex items-center justify-between gap-2">
+                <span class="text-[#555450]">Height (cm)</span>
+                <input id="paramHeight" type="number" value="182" min="150" max="210" class="w-20 bg-[#F2F1ED] rounded-full py-1.5 px-3 text-center font-medium focus:outline-none focus:ring-1 focus:ring-black" />
+              </label>
+            </div>
+            <button id="confirmParamsBtn" class="btn-cta-dark mt-4 w-full py-2.5 rounded-full bg-[#111111] text-white text-xs font-medium tracking-wide hover:bg-black/85 transition">
+              Confirm
+            </button>
+          </div>
+
+          <!-- Card 2: You are wearing + All Requested PDP Trust/Conversion Elements (image_70102b.png) -->
+          <div class="fitting-card p-5 sm:p-6">
+            <h3 class="text-xs font-semibold uppercase tracking-[0.12em] text-[#6B6A66] mb-3.5">You are wearing</h3>
+
+            <div class="flex gap-4">
+              <div id="wearingStack" class="flex flex-col gap-2.5 shrink-0"></div>
+
+              <div class="flex-1 min-w-0">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <h4 id="pdpTitle" class="text-lg font-medium text-[#111111] leading-snug">Quieter Ribbed Knit</h4>
+                    <!-- Star Rating -->
+                    <div class="flex items-center gap-1.5 mt-1 text-xs">
+                      <span class="text-[#111111] tracking-tight">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                      <span id="pdpReviewCount" class="text-[#6B6A66]">(14)</span>
+                    </div>
+                  </div>
+                  <span id="pdpRef" class="text-[10px] text-[#888680] shrink-0">Ref. N2-007</span>
+                </div>
+
+                <!-- Price + TAXES INCLUDED -->
+                <div class="flex items-baseline gap-2.5 mt-2">
+                  <p id="pdpPrice" class="text-base font-semibold text-[#111111]">$220</p>
+                  <span class="text-[10px] tracking-[0.12em] uppercase text-[#6B6A66]">TAXES INCLUDED.</span>
+                </div>
+
+                <!-- Short Description + READ MORE + -->
+                <p id="pdpShortDesc" class="text-xs text-[#444340] leading-relaxed mt-2.5 line-clamp-3"></p>
+                <button id="pdpReadMoreBtn" class="mt-1.5 text-[10px] font-semibold tracking-[0.14em] uppercase border-b border-[#111111] pb-0.5 hover:opacity-60 transition">
+                  READ MORE +
+                </button>
+              </div>
+            </div>
+
+            <!-- Color & Size -->
+            <div class="mt-4 pt-4 border-t border-black/5 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <p class="text-[11px] font-medium text-[#555450] mb-1.5">Color: <span id="pdpColorName" class="text-[#111111]">Deep Navy</span></p>
+                <div id="pdpColors" class="flex items-center gap-2"></div>
+              </div>
+              <div>
+                <div class="flex items-center justify-between mb-1.5">
+                  <p class="text-[11px] font-medium text-[#555450]">Size</p>
+                  <button data-open-size-guide="auto" class="inline-flex items-center gap-1 text-[11px] font-medium text-[#111111] underline underline-offset-2 hover:opacity-65 transition">
+                    <i data-lucide="ruler" class="w-3 h-3"></i>
+                    <span>Size guide</span>
+                  </button>
+                </div>
+                <div id="pdpSizes" class="flex items-center gap-1.5 flex-wrap"></div>
+              </div>
+            </div>
+
+            <!-- Quantity Pill (- 1 +) + ADD TO CART + BUY IT NOW (Matching image_70102b.png) -->
+            <div class="mt-5 flex items-center gap-2.5">
+              <div class="flex items-center justify-between border border-black/15 rounded-full px-3 h-11 w-28 shrink-0 bg-white">
+                <button id="pdpQtyDec" aria-label="Decrease quantity" class="text-sm text-[#555450] hover:text-black px-1">&minus;</button>
+                <span id="pdpQtyVal" class="text-xs font-semibold text-[#111111]">1</span>
+                <button id="pdpQtyInc" aria-label="Increase quantity" class="text-sm text-[#555450] hover:text-black px-1">+</button>
+              </div>
+              <button id="pdpAddToBagBtn" class="flex-1 h-11 rounded-full bg-[#111111] text-white text-[11px] font-semibold tracking-[0.14em] uppercase hover:bg-black/85 transition flex items-center justify-center gap-1.5">
+                <span>ADD TO CART</span>
+                <span id="pdpBtnPrice" class="opacity-80">— $220</span>
+              </button>
+            </div>
+            <button id="pdpBuyNowBtn" class="mt-2.5 w-full h-11 rounded-full border border-[#111111] bg-white text-[#111111] text-[11px] font-semibold tracking-[0.14em] uppercase hover:bg-[#111111] hover:text-white transition">
+              BUY IT NOW
+            </button>
+
+            <!-- Urgency Stock + Trust Checkmarks -->
+            <div class="mt-4 space-y-2 text-xs text-[#33322F]">
+              <p class="flex items-center gap-2 font-medium">
+                <i data-lucide="clock" class="w-3.5 h-3.5 text-[#111111]"></i>
+                <span id="pdpStockUrgency">Only 3 left in stock. Order soon.</span>
+              </p>
+              <p class="flex items-center gap-2 text-[#555450]">
+                <i data-lucide="check" class="w-3.5 h-3.5 text-[#111111]"></i>
+                <span>Free delivery and shipping</span>
+              </p>
+              <p class="flex items-center gap-2 text-[#555450]">
+                <i data-lucide="check" class="w-3.5 h-3.5 text-[#111111]"></i>
+                <span>Secure online payment</span>
+              </p>
+            </div>
+
+            <!-- 2x2 Rounded Trust Badges Grid (Matching image_70102b.png) -->
+            <div class="mt-4 grid grid-cols-2 gap-2.5">
+              <div class="border border-black/10 rounded-2xl py-3 px-2.5 text-center bg-[#FCFCFB]">
+                <i data-lucide="package" class="w-4 h-4 mx-auto text-[#111111] mb-1.5"></i>
+                <p class="text-[9px] font-semibold tracking-[0.12em] uppercase text-[#111111]">FAST GLOBAL SHIPPING</p>
+              </div>
+              <div class="border border-black/10 rounded-2xl py-3 px-2.5 text-center bg-[#FCFCFB]">
+                <i data-lucide="rotate-ccw" class="w-4 h-4 mx-auto text-[#111111] mb-1.5"></i>
+                <p class="text-[9px] font-semibold tracking-[0.12em] uppercase text-[#111111]">FREE RETURNS</p>
+              </div>
+              <div class="border border-black/10 rounded-2xl py-3 px-2.5 text-center bg-[#FCFCFB]">
+                <i data-lucide="shield-check" class="w-4 h-4 mx-auto text-[#111111] mb-1.5"></i>
+                <p class="text-[9px] font-semibold tracking-[0.12em] uppercase text-[#111111]">100% SECURE PAYMENTS</p>
+              </div>
+              <div class="border border-black/10 rounded-2xl py-3 px-2.5 text-center bg-[#FCFCFB]">
+                <i data-lucide="leaf" class="w-4 h-4 mx-auto text-[#111111] mb-1.5"></i>
+                <p class="text-[9px] font-semibold tracking-[0.12em] uppercase text-[#111111]">CLIMATE COMPENSATED</p>
+              </div>
+            </div>
+
+            <!-- Collapsible Accordions -->
+            <div class="mt-4 space-y-2 border-t border-black/5 pt-4">
+              <div class="accordion-item open bg-[#F7F6F3] rounded-xl px-3.5 py-2.5">
+                <button class="accordion-trigger w-full flex items-center justify-between text-xs font-medium text-[#111111]">
+                  <span>The note behind it</span>
+                  <i data-lucide="chevron-down" class="accordion-chevron w-3.5 h-3.5 transition-transform"></i>
+                </button>
+                <div id="pdpNoteBody" class="accordion-body pt-2 text-xs text-[#555450] italic leading-relaxed"></div>
+              </div>
+
+              <div class="accordion-item bg-[#F7F6F3] rounded-xl px-3.5 py-2.5">
+                <button class="accordion-trigger w-full flex items-center justify-between text-xs font-medium text-[#111111]">
+                  <span>Materials, care and source</span>
+                  <i data-lucide="chevron-down" class="accordion-chevron w-3.5 h-3.5 transition-transform"></i>
+                </button>
+                <div id="pdpMaterialsBody" class="accordion-body pt-2 text-xs text-[#555450] leading-relaxed"></div>
+              </div>
+
+              <div class="accordion-item bg-[#F7F6F3] rounded-xl px-3.5 py-2.5">
+                <button class="accordion-trigger w-full flex items-center justify-between text-xs font-medium text-[#111111]">
+                  <span>Deliveries and returns</span>
+                  <i data-lucide="chevron-down" class="accordion-chevron w-3.5 h-3.5 transition-transform"></i>
+                </button>
+                <div class="accordion-body pt-2 text-xs text-[#555450] leading-relaxed">
+                  Complimentary express worldwide shipping on orders over $150. 30-day postage-paid returns.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- YOU MAY ALSO LIKE Section below Product Page (Matching image_70102b.png) -->
+      <div class="mt-14 pt-10 border-t border-black/10">
+        <div class="inline-flex items-center gap-2 bg-white px-3.5 py-1.5 rounded-lg border border-black/8 mb-6">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5 text-[#111111]"></i>
+          <span class="text-[10px] font-semibold tracking-[0.14em] uppercase text-[#111111]">YOU MAY ALSO LIKE</span>
+        </div>
+        <div id="youMayAlsoLikeGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== VIEW 4: TRACK ORDER SUB-PAGE ==================== -->
+  <section id="view-track" class="hidden min-h-screen bg-[#FAF9F6] py-12 sm:py-20 px-4 sm:px-8">
+    <div class="max-w-3xl mx-auto">
+      <button data-view="home" class="text-[11px] text-[#6B6A66] hover:text-black flex items-center gap-1 mb-6">
+        <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> Back to Store
+      </button>
+
+      <div class="bg-white rounded-3xl p-6 sm:p-10 shadow-sm border border-black/8">
+        <p class="text-[10px] tracking-[0.2em] uppercase text-[#6B6A66]">Worldwide Express Logistics</p>
+        <h1 class="text-3xl sm:text-4xl font-normal tracking-tight mt-1.5">
+          Track your <span class="font-serif-editorial italic text-[1.12em]">order</span>
+        </h1>
+        <p class="text-xs sm:text-sm text-[#6B6A66] mt-2">
+          Enter your NOTED2SELF. order number and email address to follow your shipment from our Porto atelier to your door.
+        </p>
+
+        <form id="trackOrderForm" class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="trackOrderNum" class="block text-[10px] font-semibold tracking-[0.14em] uppercase text-[#555450] mb-1.5">Order Number</label>
+            <input id="trackOrderNum" type="text" required placeholder="e.g. N2-2026-8419" class="w-full bg-[#F4F3EE] rounded-full px-4 py-3 text-xs focus:outline-none focus:ring-1 focus:ring-black" />
+          </div>
+          <div>
+            <label for="trackOrderEmail" class="block text-[10px] font-semibold tracking-[0.14em] uppercase text-[#555450] mb-1.5">Email Address</label>
+            <input id="trackOrderEmail" type="email" required placeholder="you@domain.com" class="w-full bg-[#F4F3EE] rounded-full px-4 py-3 text-xs focus:outline-none focus:ring-1 focus:ring-black" />
+          </div>
+          <div class="sm:col-span-2 flex flex-wrap items-center gap-3 mt-1">
+            <button type="submit" class="px-8 py-3 rounded-full bg-[#111111] text-white text-[11px] font-semibold tracking-[0.16em] uppercase hover:bg-black/85 transition">
+              Track Shipment
+            </button>
+            <button type="button" id="fillDemoTrackBtn" class="px-5 py-3 rounded-full border border-black/15 text-[11px] font-medium hover:border-black transition">
+              Demo Order: N2-2026-8419
+            </button>
+            <button type="button" data-view="login" class="sm:ml-auto text-[11px] underline underline-offset-4 text-[#555450] hover:text-black">
+              Sign in to view all orders &rarr;
+            </button>
+          </div>
+        </form>
+
+        <!-- Live Tracking Timeline Result -->
+        <div id="trackResultBox" class="hidden mt-8 pt-8 border-t border-black/10">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+            <div>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-semibold tracking-wider uppercase">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> In Transit &middot; DHL Express
+              </span>
+              <h3 id="trackResId" class="text-base font-semibold mt-2">Order #N2-2026-8419</h3>
+            </div>
+            <div class="text-xs text-[#555450] sm:text-right">
+              <p>Estimated Delivery</p>
+              <p class="font-semibold text-[#111111] mt-0.5">December 3, 2026</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 mb-6">
+            <div class="p-3.5 rounded-2xl bg-[#111111] text-white">
+              <p class="text-[9px] tracking-widest uppercase text-white/60">Step 01</p>
+              <p class="text-xs font-semibold mt-1">Order Confirmed</p>
+              <p class="text-[10px] text-white/70 mt-1">Nov 28 &middot; Verified</p>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-[#111111] text-white">
+              <p class="text-[9px] tracking-widest uppercase text-white/60">Step 02</p>
+              <p class="text-xs font-semibold mt-1">Porto Atelier Dispatch</p>
+              <p class="text-[10px] text-white/70 mt-1">Nov 29 &middot; Portugal</p>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-[#F2F1ED] border-2 border-[#111111] text-[#111111]">
+              <p class="text-[9px] tracking-widest uppercase text-[#6B6A66]">Step 03 &middot; Active</p>
+              <p class="text-xs font-semibold mt-1">International Transit</p>
+              <p class="text-[10px] text-[#555450] mt-1">Nov 30 &middot; Hub Cleared</p>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-[#F7F6F3] text-[#888680]">
+              <p class="text-[9px] tracking-widest uppercase">Step 04</p>
+              <p class="text-xs font-semibold mt-1">Out For Delivery</p>
+              <p class="text-[10px] mt-1">Pending Arrival</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-4 p-4 rounded-2xl bg-[#F7F6F3]">
+            <img src="assets/knit_navy_front.jpg" alt="Tracked garment" class="w-14 h-18 rounded-xl object-cover" />
+            <div class="flex-1 min-w-0">
+              <p class="text-xs font-semibold text-[#111111]">Quieter Ribbed Knit &mdash; Deep Navy (Size L)</p>
+              <p class="text-[11px] text-[#6B6A66] mt-0.5">Origin: NOTED2SELF. Atelier, Porto, Portugal</p>
+            </div>
+            <span class="text-xs font-semibold text-[#111111]">$220</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== VIEW 5: DEDICATED SPLIT-SCREEN LOGIN / ACCOUNT SUB-PAGE ==================== -->
+  <section id="view-login" class="hidden min-h-screen bg-[#0D0E10]">
+    <div class="grid grid-cols-1 lg:grid-cols-12 min-h-[calc(100vh-72px)]">
+      <!-- Left 5 Cols: Dark Obsidian Luxury Editorial Panel -->
+      <div class="lg:col-span-5 relative overflow-hidden bg-[#0D0E10] text-white p-8 sm:p-12 flex flex-col justify-between min-h-[300px]">
+        <img src="assets/halfzip_lucky_front.jpg" alt="NOTED2SELF Member Access" class="absolute inset-0 w-full h-full object-cover object-top opacity-40" />
+        <div class="absolute inset-0 bg-gradient-to-t from-[#0D0E10] via-[#0D0E10]/55 to-[#0D0E10]/70"></div>
+        <div class="relative z-10 flex items-center justify-between">
+          <img src="assets/logo_white.png" alt="NOTED2SELF." class="h-4 w-auto" />
+          <button data-view="home" class="text-[10px] tracking-[0.18em] uppercase text-white/75 hover:text-white">Back to Store</button>
+        </div>
+        <div class="relative z-10 mt-12">
+          <p class="text-[10px] tracking-[0.22em] uppercase text-white/65">Private Member Portal &middot; N2&reg;</p>
+          <h2 class="font-serif-editorial text-4xl sm:text-5xl leading-[1.08] mt-3">
+            Some versions of me <span class="italic">had to die.</span>
+          </h2>
+          <p class="text-xs text-white/75 mt-3 max-w-sm leading-relaxed">
+            Sign in to track live Porto shipments, access saved AI Fitting Room measurements, and unlock early Chapter 02 drops.
+          </p>
+        </div>
+      </div>
+
+      <!-- Right 7 Cols: Warm Alabaster Dedicated Login / Register / Member Dashboard -->
+      <div class="lg:col-span-7 bg-[#FAF9F6] p-8 sm:p-14 lg:p-20 flex items-center justify-center">
+        <div class="w-full max-w-md">
+          <!-- Auth Form View -->
+          <div id="loginFormWrap">
+            <div class="flex items-center gap-6 border-b border-black/10 pb-3 mb-8">
+              <button id="authTabSignIn" class="text-xs font-semibold tracking-[0.16em] uppercase text-[#111111] border-b-2 border-[#111111] pb-3 -mb-[13px]">Sign In</button>
+              <button id="authTabRegister" class="text-xs font-medium tracking-[0.16em] uppercase text-[#888680] hover:text-black pb-3 -mb-[13px]">Create Account</button>
+            </div>
+
+            <h1 id="authHeading" class="text-2xl sm:text-3xl font-normal tracking-tight text-[#111111]">Welcome back</h1>
+            <p id="authSubtext" class="text-xs text-[#6B6A66] mt-1.5">Enter your credentials to access your orders and saved fit profile.</p>
+
+            <form id="loginForm" class="mt-7 space-y-4">
+              <div id="authNameWrap" class="hidden">
+                <label for="authName" class="block text-[10px] font-semibold tracking-[0.14em] uppercase text-[#555450] mb-1.5">Full Name</label>
+                <input id="authName" type="text" placeholder="Soso Megrelidze" class="w-full bg-white border border-black/15 rounded-full px-4 py-3 text-xs focus:outline-none focus:border-black" />
+              </div>
+              <div>
+                <label for="authEmail" class="block text-[10px] font-semibold tracking-[0.14em] uppercase text-[#555450] mb-1.5">Email Address</label>
+                <input id="authEmail" type="email" required placeholder="member@noted2self.com" class="w-full bg-white border border-black/15 rounded-full px-4 py-3 text-xs focus:outline-none focus:border-black" />
+              </div>
+              <div>
+                <label for="authPassword" class="block text-[10px] font-semibold tracking-[0.14em] uppercase text-[#555450] mb-1.5">Password</label>
+                <input id="authPassword" type="password" required placeholder="••••••••" class="w-full bg-white border border-black/15 rounded-full px-4 py-3 text-xs focus:outline-none focus:border-black" />
+              </div>
+              <button id="authSubmitBtn" type="submit" class="w-full py-3.5 rounded-full bg-[#111111] text-white text-[11px] font-semibold tracking-[0.18em] uppercase hover:bg-black/85 transition mt-2">
+                Sign In
+              </button>
+            </form>
+
+            <div class="mt-7 pt-6 border-t border-black/10 flex items-center justify-between text-xs">
+              <span class="text-[#6B6A66]">Checking a guest shipment?</span>
+              <button data-view="track" class="font-semibold underline underline-offset-4 text-[#111111] hover:opacity-65">Track Order &rarr;</button>
+            </div>
+          </div>
+
+          <!-- Signed-In Member Dashboard View -->
+          <div id="memberDashboardWrap" class="hidden">
+            <span class="inline-block px-3 py-1 rounded-full bg-black text-white text-[10px] tracking-[0.16em] uppercase">N2&reg; Member</span>
+            <h2 id="memberWelcome" class="text-2xl sm:text-3xl font-normal mt-3">Welcome back</h2>
+            <p class="text-xs text-[#6B6A66] mt-1">Your active orders and saved AI Fitting Room measurements are synced.</p>
+
+            <div class="mt-6 space-y-3">
+              <div class="p-4 rounded-2xl bg-white border border-black/10 flex items-center justify-between">
+                <div>
+                  <p class="text-xs font-semibold">Order #N2-2026-8419</p>
+                  <p class="text-[11px] text-[#6B6A66] mt-0.5">Quieter Ribbed Knit (L) &middot; In Transit from Porto</p>
+                </div>
+                <button data-view="track" class="px-3.5 py-1.5 rounded-full bg-[#111111] text-white text-[10px] font-semibold uppercase tracking-wider">Track</button>
+              </div>
+              <div class="p-4 rounded-2xl bg-white border border-black/10 flex items-center justify-between">
+                <div>
+                  <p class="text-xs font-semibold">Saved AI Fit Profile</p>
+                  <p class="text-[11px] text-[#6B6A66] mt-0.5">Chest 98cm &middot; Height 182cm &middot; Recommended Size L</p>
+                </div>
+                <button data-open-product="quieter-knit" class="px-3.5 py-1.5 rounded-full border border-black/20 text-[10px] font-semibold uppercase tracking-wider hover:border-black">Open Studio</button>
+              </div>
+            </div>
+
+            <button id="signOutBtn" class="mt-7 text-xs underline underline-offset-4 text-[#6B6A66] hover:text-black">Sign out</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== RESPONSIVE DARK SLATE FOOTER (MOBILE / TABLET / DESKTOP) ==================== -->
+    <!-- ==================== RIGHT-SLIDING EDITORIAL STRIP (DIRECTLY ABOVE FOOTER) ==================== -->
+  <section id="footerEditorialSlider" class="editorial-slider-wrap relative w-full bg-[#080808] overflow-hidden border-t border-white/10">
+    <div id="editorialTrack" class="editorial-track"></div>
+    <button id="editorialNextBtn" aria-label="Slide editorial photos right" class="absolute right-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-black/60 backdrop-blur-md border border-white/25 text-white flex items-center justify-center hover:bg-white hover:text-black transition">
+      <i data-lucide="chevron-right" class="w-5 h-5"></i>
+    </button>
+  </section>
+
+  <!-- ==================== PURE BLACK LUXURY FOOTER (MATCHING REFERENCE) ==================== -->
+  <footer class="bg-[#080808] text-white border-t border-white/10">
+    <div class="max-w-[1440px] mx-auto px-5 sm:px-10 pt-14 pb-10">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12">
+        <!-- Left: White Newsletter Subscribe Bar -->
+        <div class="md:col-span-5">
+          <img src="assets/logo_white.png" alt="NOTED2SELF." class="h-4 w-auto mb-5" />
+          <p class="text-[11px] uppercase tracking-[0.16em] text-white/50 mb-2">Join The Private List</p>
+          <p class="text-xs text-white/65 leading-relaxed max-w-sm mb-5">
+            Early access to Chapter drops, archive restocks, and private studio fittings.
+          </p>
+          <form id="newsletterForm" class="flex items-center max-w-md bg-white rounded-md overflow-hidden p-1">
+            <input id="newsletterEmail" type="email" required placeholder="Email address" class="flex-1 min-w-0 bg-transparent px-3.5 py-2 text-xs text-[#111111] placeholder-[#777] focus:outline-none" />
+            <button type="submit" class="px-5 py-2 bg-[#080808] text-white text-[10px] font-semibold uppercase tracking-[0.16em] rounded hover:bg-[#222] transition shrink-0">
+              Join
+            </button>
+          </form>
+        </div>
+
+        <!-- Right: Clean Minimalist Columns (SHOP / COMPANY / HELP) -->
+        <div class="md:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-8 md:justify-items-end">
+          <div>
+            <h5 class="text-[10px] font-semibold tracking-[0.18em] uppercase text-white/45 mb-4">Shop</h5>
+            <ul class="space-y-2.5 text-xs text-white/80">
+              <li><button data-view="collection" data-cat="ALL" class="hover:text-white transition">All Essentials</button></li>
+              <li><button data-view="collection" data-cat="KNITWEAR" class="hover:text-white transition">Knitwear</button></li>
+              <li><button data-view="collection" data-cat="GRAPHIC" class="hover:text-white transition">Graphic Tees</button></li>
+              <li><button data-view="collection" data-cat="CLUB" class="hover:text-white transition">Club Series</button></li>
+              <li><button data-view="collection" data-cat="BOTTOMS" class="hover:text-white transition">Bottoms</button></li>
+            </ul>
+          </div>
+
+          <div>
+            <h5 class="text-[10px] font-semibold tracking-[0.18em] uppercase text-white/45 mb-4">Company</h5>
+            <ul class="space-y-2.5 text-xs text-white/80">
+              <li><button data-nav-scroll="philosophySection" class="hover:text-white transition">Philosophy</button></li>
+              <li><button data-nav-scroll="blogSection" class="hover:text-white transition">Editorial Blog</button></li>
+              <li><button data-nav-scroll="lookbookSection" class="hover:text-white transition">The Lookbook</button></li>
+              <li><button id="footerFittingBtn" class="hover:text-white transition">AI Fitting Room</button></li>
+              <li><button data-open-info="store" class="hover:text-white transition">Find a Store</button></li>
+            </ul>
+          </div>
+
+          <div>
+            <h5 class="text-[10px] font-semibold tracking-[0.18em] uppercase text-white/45 mb-4">Help</h5>
+            <ul class="space-y-2.5 text-xs text-white/80">
+              <li><button data-open-info="care" class="hover:text-white transition">Garment Care</button></li>
+              <li><button data-open-info="support" class="hover:text-white transition">Customer Care</button></li>
+              <li><button data-open-info="support" class="hover:text-white transition">Shipping &amp; Returns</button></li>
+              <li><button data-open-info="support" class="hover:text-white transition">Account / Login</button></li>
+              <li><button data-open-info="support" class="hover:text-white transition">Privacy &amp; Terms</button></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Hairline Bar: Copyright Left + Monochrome Social Icons Right -->
+      <div class="pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p class="text-[11px] text-white/45 tracking-wide">&copy; 2026 NOTED2SELF. (N2®). All rights reserved.</p>
+        <div class="flex items-center gap-4 text-white/75">
+          <button data-open-info="support" aria-label="Instagram" class="hover:text-white transition"><i data-lucide="instagram" class="w-4 h-4"></i></button>
+          <button data-open-info="support" aria-label="YouTube" class="hover:text-white transition"><i data-lucide="youtube" class="w-4 h-4"></i></button>
+          <button data-open-info="support" aria-label="Globe" class="hover:text-white transition"><i data-lucide="globe" class="w-4 h-4"></i></button>
+          <button data-open-info="support" aria-label="Share" class="hover:text-white transition"><i data-lucide="share-2" class="w-4 h-4"></i></button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== ENTRY NEWSLETTER POP-UP MODAL (Exact Aesthetic of image_700fce.png) ==================== -->
+  <div id="newsletterPopup" class="hidden fixed inset-0 bg-black/55 backdrop-blur-[2px] z-50 flex items-center justify-center p-4">
+    <div class="relative bg-white w-full max-w-[430px] shadow-2xl overflow-hidden text-center">
+      <button id="closePopupX" aria-label="Close newsletter popup" class="absolute top-3 right-3 z-10 w-8 h-8 rounded-full bg-black/45 text-white flex items-center justify-center hover:bg-black/75 transition">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+      <div class="w-full h-56 sm:h-64 overflow-hidden bg-black">
+        <img src="assets/popup_editorial_bw.jpg" alt="NOTED2SELF Editorial" class="w-full h-full object-cover object-top" />
+      </div>
+      <div class="px-7 py-8 sm:px-9 sm:py-9 bg-white">
+        <h3 class="text-3xl sm:text-[34px] leading-[1.12] text-[#111111] font-normal">
+          <span class="font-serif-editorial italic text-[38px] sm:text-[42px] font-normal">Sign up</span> for our<br />newsletter
+        </h3>
+        <p class="text-xs sm:text-[13px] text-[#555450] mt-3">
+          Stay informed about new collections and discounts
+        </p>
+        <form id="popupNewsletterForm" class="mt-6 flex items-center border border-black/15 rounded-lg px-3.5 py-2.5 bg-white focus-within:border-black transition">
+          <input id="popupEmailInput" type="email" required placeholder="Email address" class="flex-1 min-w-0 text-xs sm:text-sm text-[#111111] placeholder-[#888680] focus:outline-none" />
+          <button type="submit" class="ml-3 text-[11px] font-semibold tracking-[0.16em] uppercase text-[#111111] hover:opacity-60 transition shrink-0">
+            SUBSCRIBE
+          </button>
+        </form>
+        <button id="popupNoThanks" class="mt-6 text-[11px] font-medium tracking-[0.16em] uppercase text-[#111111] border-b border-[#111111] pb-0.5 hover:opacity-60 transition">
+          NO THANKS
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SLIDE-OUT CART DRAWER ==================== -->
+  <div id="cartOverlay" class="hidden fixed inset-0 bg-black/45 backdrop-blur-[2px] z-50">
+    <div id="cartDrawer" class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-white text-[#111111] shadow-2xl flex flex-col">
+      <div class="px-6 py-5 border-b border-black/10 flex items-center justify-between">
+        <h3 class="text-sm font-semibold tracking-impulse uppercase">Your Bag (<span id="drawerBagCount">2</span>)</h3>
+        <button id="closeCartBtn" aria-label="Close bag" class="p-1.5 hover:bg-black/5 rounded-full transition">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="px-6 py-3 bg-[#F7F6F3] border-b border-black/5">
+        <p id="shippingProgressText" class="text-[11px] text-[#555450] mb-1.5">You unlocked complimentary worldwide shipping.</p>
+        <div class="h-1 bg-black/10 rounded-full overflow-hidden">
+          <div id="shippingProgressBar" class="h-full bg-[#111111] rounded-full transition-all duration-300" style="width: 100%"></div>
+        </div>
+      </div>
+
+      <div id="cartItemsList" class="flex-1 overflow-y-auto px-6 py-4 space-y-4"></div>
+
+      <div class="p-6 border-t border-black/10 bg-[#FAF9F6]">
+        <div class="flex items-center justify-between text-sm font-semibold mb-4">
+          <span>Subtotal</span>
+          <span id="cartSubtotal">$405</span>
+        </div>
+        <button id="checkoutBtn" class="w-full py-3.5 rounded-full bg-[#111111] text-white text-xs font-semibold tracking-impulse uppercase hover:bg-black/85 transition">
+          Proceed to Checkout
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PREDICTIVE SEARCH MODAL ==================== -->
+  <div id="searchModal" class="hidden fixed inset-0 bg-black/45 backdrop-blur-xs z-50 p-4 sm:p-8 flex items-start justify-center pt-16">
+    <div class="bg-white w-full max-w-2xl rounded-2xl shadow-2xl overflow-hidden">
+      <div class="p-4 border-b border-black/10 flex items-center gap-3">
+        <i data-lucide="search" class="w-4 h-4 text-[#6B6A66]"></i>
+        <input id="searchInput" type="text" placeholder="Search NOTED2SELF. (e.g. Knit, Club, Time, Becoming)..." class="flex-1 text-sm focus:outline-none" />
+        <button id="closeSearchBtn" aria-label="Close search" class="p-1.5 hover:bg-black/5 rounded-full">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div id="searchResults" class="max-h-[60vh] overflow-y-auto p-4 grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MOBILE NAVIGATION DRAWER ==================== -->
+  <div id="mobileDrawer" class="hidden fixed inset-0 bg-black/45 z-50">
+    <div class="w-72 max-w-[85vw] h-full bg-white text-[#111111] p-6 flex flex-col justify-between shadow-2xl">
+      <div>
+        <div class="flex items-center justify-between pb-5 border-b border-black/10">
+          <img src="assets/logo_dark.png" alt="NOTED2SELF." class="h-4 w-auto" />
+          <button id="closeMobileMenu" aria-label="Close menu" class="p-1.5"><i data-lucide="x" class="w-4 h-4"></i></button>
+        </div>
+        <nav class="mt-6 flex flex-col gap-4 text-xs font-semibold tracking-impulse uppercase">
+          <button data-mobile-nav="home" class="text-left py-1">Home</button>
+          <button data-mobile-nav="collection:ALL" class="text-left py-1">New Arrivals</button>
+          <button data-mobile-nav="collection:KNITWEAR" class="text-left py-1">Knitwear</button>
+          <button data-mobile-nav="collection:GRAPHIC" class="text-left py-1">Graphic Tees</button>
+          <button data-mobile-nav="collection:CLUB" class="text-left py-1">Club Series</button>
+          <button data-mobile-nav="collection:BOTTOMS" class="text-left py-1">Bottoms</button>
+          <button data-mobile-nav="track" class="text-left py-1">Track Order</button>
+          <button data-mobile-nav="login" class="text-left py-1">Sign In / Account</button>
+          <button data-mobile-nav="fitting" class="mt-2 py-3 px-4 rounded-full bg-[#111111] text-white text-center">AI Fitting Room</button>
+        </nav>
+      </div>
+      <div class="pt-4 border-t border-black/10 text-[11px] text-[#6B6A66]">
+        Free worldwide shipping over $150
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== INFO MODAL & TOAST ==================== -->
+  <!-- ==================== SIZE GUIDE MODAL (MATCHING REFERENCE) ==================== -->
+  <div id="sizeGuideModal" class="hidden fixed inset-0 bg-black/50 backdrop-blur-[2px] z-50 flex items-center justify-center p-4">
+    <div class="bg-white text-[#111111] rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl relative">
+      <button id="closeSizeGuideBtn" aria-label="Close size guide" class="absolute top-5 right-5 p-2 rounded-full hover:bg-black/5 transition">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+
+      <h3 class="text-2xl sm:text-[28px] font-normal tracking-tight text-[#111111]">Size guide</h3>
+      <p class="text-xs sm:text-[13px] text-[#33322F] mt-2.5 leading-relaxed max-w-lg">
+        For the best fit, please refer to our size guide below and measure yourself accordingly before making your purchase.
+      </p>
+
+      <!-- Category Tabs -->
+      <div class="flex flex-wrap items-center gap-2 mt-5 mb-4">
+        <button data-sg-tab="tops" class="sg-tab px-3.5 py-1.5 rounded-full text-[11px] font-medium tracking-wider uppercase bg-[#111111] text-white transition">Tops &amp; Knitwear</button>
+        <button data-sg-tab="bottoms" class="sg-tab px-3.5 py-1.5 rounded-full text-[11px] font-medium tracking-wider uppercase bg-black/5 text-[#111111] hover:bg-black/10 transition">Bottoms</button>
+        <button data-sg-tab="body" class="sg-tab px-3.5 py-1.5 rounded-full text-[11px] font-medium tracking-wider uppercase bg-black/5 text-[#111111] hover:bg-black/10 transition">Body Guide</button>
+      </div>
+
+      <!-- Crisp Bordered Dual-Unit Table (INCHES / CM) -->
+      <div id="sizeGuideTableWrap" class="overflow-x-auto border border-[#111111] bg-white"></div>
+
+      <p id="sizeGuideTip" class="text-[11px] text-[#6B6A66] mt-3">
+        Tip: Click any XS–XL row above to apply that size directly in the AI Fitting Room.
+      </p>
+    </div>
+  </div>
+
+  <div id="infoModal" class="hidden fixed inset-0 bg-black/45 z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl">
+      <div class="flex items-center justify-between mb-3">
+        <h3 id="infoModalTitle" class="text-sm font-semibold tracking-impulse uppercase">Garment Care</h3>
+        <button id="closeInfoModal" class="p-1 hover:bg-black/5 rounded-full"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <p id="infoModalBody" class="text-xs text-[#555450] leading-relaxed"></p>
+    </div>
+  </div>
+
+  <!-- ==================== FLOATING WHATSAPP CONCIERGE BUTTON & POPUP ==================== -->
+  <div id="waChatBox" class="hidden fixed bottom-22 right-5 z-50 w-80 max-w-[calc(100vw-2.5rem)] bg-white rounded-2xl shadow-2xl border border-black/10 overflow-hidden">
+    <div class="bg-[#0B141A] text-white px-4 py-3.5 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-full bg-[#25D366] flex items-center justify-center shrink-0">
+          <svg viewBox="0 0 32 32" class="w-4 h-4 fill-white"><path d="M16.004 3C8.832 3 3 8.832 3 16.004c0 2.54.738 4.908 2.01 6.906L3.69 29l6.264-1.644a12.95 12.95 0 0 0 6.05 1.5c7.172 0 13.004-5.832 13.004-13.004C29.008 8.832 23.176 3 16.004 3zm7.586 18.352c-.316.89-1.856 1.7-2.568 1.808-.656.098-1.504.14-2.426-.154-.56-.178-1.278-.414-2.198-.812-3.864-1.668-6.386-5.586-6.58-5.844-.194-.258-1.57-2.088-1.57-3.982 0-1.894.992-2.826 1.344-3.21.352-.384.768-.48 1.024-.48.256 0 .512.002.736.014.236.012.552-.09.864.66.316.768 1.078 2.634 1.174 2.826.096.192.16.416.032.674-.128.258-.192.416-.384.64-.192.224-.404.5-.576.672-.192.192-.392.4-.168.784.224.384.996 1.644 2.138 2.662 1.47 1.31 2.708 1.716 3.092 1.908.384.192.608.16.832-.096.224-.256.96-1.12 1.216-1.504.256-.384.512-.32.864-.192.352.128 2.24 1.056 2.624 1.248.384.192.64.288.736.448.096.16.096.928-.22 1.818z"/></svg>
+        </div>
+        <div>
+          <p class="text-xs font-semibold tracking-wider uppercase">NOTED2SELF. Concierge</p>
+          <p class="text-[10px] text-emerald-400 flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block"></span> Online on WhatsApp</p>
+        </div>
+      </div>
+      <button id="closeWaChat" aria-label="Close WhatsApp chat" class="p-1 text-white/70 hover:text-white"><i data-lucide="x" class="w-4 h-4"></i></button>
+    </div>
+    <div id="waMessages" class="p-4 bg-[#F4F3EE] space-y-2.5 max-h-56 overflow-y-auto text-xs">
+      <div class="bg-white rounded-2xl rounded-tl-sm px-3.5 py-2.5 text-[#111111] shadow-xs max-w-[88%]">
+        გამარჯობა! როგორ შეგვიძლია დაგეხმაროთ ზომის შერჩევაში ან შეკვეთაზე?
+      </div>
+    </div>
+    <div class="px-3 pt-2.5 pb-1.5 bg-white flex flex-wrap gap-1.5 border-t border-black/5">
+      <button data-wa-quick="ზომის შერჩევა მინდა" class="text-[10px] px-2.5 py-1 rounded-full bg-[#F2F1ED] hover:bg-black hover:text-white transition">ზომის შერჩევა</button>
+      <button data-wa-quick="მიწოდების პირობები" class="text-[10px] px-2.5 py-1 rounded-full bg-[#F2F1ED] hover:bg-black hover:text-white transition">მიწოდება</button>
+      <button data-wa-quick="პორტუგალიის საწარმო" class="text-[10px] px-2.5 py-1 rounded-full bg-[#F2F1ED] hover:bg-black hover:text-white transition">საწარმო</button>
+    </div>
+    <form id="waForm" class="p-3 bg-white flex items-center gap-2">
+      <input id="waInput" type="text" placeholder="მოგვწერეთ WhatsApp-ზე..." class="flex-1 bg-[#F2F1ED] rounded-full px-3.5 py-2 text-xs focus:outline-none focus:ring-1 focus:ring-[#25D366]" />
+      <button type="submit" aria-label="Send message" class="w-8 h-8 rounded-full bg-[#25D366] text-white flex items-center justify-center hover:brightness-95 transition shrink-0">
+        <i data-lucide="send" class="w-3.5 h-3.5"></i>
+      </button>
+    </form>
+  </div>
+
+  <button id="waFloatBtn" aria-label="Chat on WhatsApp" title="WhatsApp Concierge" class="fixed bottom-5 right-5 z-50 w-13 h-13 sm:w-14 sm:h-14 rounded-full bg-[#25D366] text-white shadow-xl hover:scale-105 active:scale-95 transition flex items-center justify-center">
+    <svg viewBox="0 0 32 32" class="w-7 h-7 fill-white"><path d="M16.004 3C8.832 3 3 8.832 3 16.004c0 2.54.738 4.908 2.01 6.906L3.69 29l6.264-1.644a12.95 12.95 0 0 0 6.05 1.5c7.172 0 13.004-5.832 13.004-13.004C29.008 8.832 23.176 3 16.004 3zm7.586 18.352c-.316.89-1.856 1.7-2.568 1.808-.656.098-1.504.14-2.426-.154-.56-.178-1.278-.414-2.198-.812-3.864-1.668-6.386-5.586-6.58-5.844-.194-.258-1.57-2.088-1.57-3.982 0-1.894.992-2.826 1.344-3.21.352-.384.768-.48 1.024-.48.256 0 .512.002.736.014.236.012.552-.09.864.66.316.768 1.078 2.634 1.174 2.826.096.192.16.416.032.674-.128.258-.192.416-.384.64-.192.224-.404.5-.576.672-.192.192-.392.4-.168.784.224.384.996 1.644 2.138 2.662 1.47 1.31 2.708 1.716 3.092 1.908.384.192.608.16.832-.096.224-.256.96-1.12 1.216-1.504.256-.384.512-.32.864-.192.352.128 2.24 1.056 2.624 1.248.384.192.64.288.736.448.096.16.096.928-.22 1.818z"/></svg>
+  </button>
+
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-[#111111] text-white text-xs px-5 py-3 rounded-full shadow-xl opacity-0 pointer-events-none transition-all duration-300">
+    Added to bag
+  </div>
+
+  <script>
+    const PRODUCTS = [
+      {
+        id: 'quieter-knit',
+        ref: 'N2-007',
+        title: 'Quieter Ribbed Knit',
+        category: 'KNITWEAR',
+        price: 220,
+        badge: 'PRE-ORDER',
+        reviews: 14,
+        stockLeft: 3,
+        desc: 'Step into quiet architecture with our heavyweight 480 GSM organic cotton ribbed knit. Engineered with a dropped shoulder silhouette, tonal cream N2 chest embroidery, and our signature raw-edge stitched manifesto patch on the upper back.',
+        colors: [
+          { name: 'Deep Navy', hex: '#14213D' },
+          { name: 'Obsidian Black', hex: '#111111' },
+          { name: 'Warm Bone', hex: '#EDE9DF' }
+        ],
+        packshot: 'assets/pack_knit_navy.jpg',
+        front: 'assets/knit_navy_front.jpg',
+        back: 'assets/knit_navy_back.jpg',
+        detail: 'assets/knit_navy_detail.jpg',
+        detailAlt: 'assets/knit_navy_patch.jpg',
+        gallery: [
+          { label: 'Front', src: 'assets/knit_navy_front.jpg' },
+          { label: 'Back', src: 'assets/knit_navy_back.jpg' },
+          { label: 'Back Patch', src: 'assets/knit_navy_patch.jpg' },
+          { label: 'Studio', src: 'assets/pack_knit_navy.jpg' }
+        ],
+        note: '"I became quieter when I stopped needing to be understood." — Raw-edge stitched canvas patch on upper back.',
+        materials: '100% Organic Cotton — 480 GSM Heavyweight Ribbed Knit. Embroidered N2 chest mark. Cold wash, dry flat.'
+      },
+      {
+        id: 'lucky-halfzip',
+        ref: 'N2-009',
+        title: 'Lucky Club Half-Zip',
+        category: 'CLUB',
+        price: 240,
+        badge: 'LIMITED',
+        reviews: 19,
+        stockLeft: 2,
+        desc: 'Cut from 460 GSM heavyweight loopback French terry in warm cream, the Lucky Club Half-Zip pairs matte black metal zipper hardware with heritage espresso chest typography and a structured boxy cropped hem.',
+        colors: [
+          { name: 'Warm Cream', hex: '#F3EFE6' },
+          { name: 'Obsidian Black', hex: '#111111' }
+        ],
+        packshot: 'assets/pack_lucky_halfzip.jpg',
+        front: 'assets/halfzip_lucky_front.jpg',
+        back: 'assets/halfzip_lucky_back.jpg',
+        detail: 'assets/halfzip_lucky_detail.jpg',
+        detailAlt: 'assets/halfzip_lucky_neck.jpg',
+        gallery: [
+          { label: 'Front', src: 'assets/halfzip_lucky_front.jpg' },
+          { label: 'Back', src: 'assets/halfzip_lucky_back.jpg' },
+          { label: 'Chest Print', src: 'assets/halfzip_lucky_detail.jpg' },
+          { label: 'Studio', src: 'assets/pack_lucky_halfzip.jpg' }
+        ],
+        note: '"Game Changers & Fortune Team — NOTED2SELF." — Structured boxy half-zip with matte metal hardware.',
+        materials: '100% Heavyweight Loopback Cotton Terry (460 GSM). Brushed interior, custom N2 woven neck label.'
+      },
+      {
+        id: 'n2-sweatpants',
+        ref: 'N2-005',
+        title: 'N2 Wide-Leg Sweatpants',
+        category: 'BOTTOMS',
+        price: 185,
+        badge: 'NEW',
+        reviews: 27,
+        stockLeft: 4,
+        desc: 'Architectural wide-leg lounge trousers milled from 500 GSM heavyweight matte obsidian French terry. Features silver N2 hip embroidery, metal-tipped drawstrings, and our subtle back-pocket manifesto.',
+        colors: [
+          { name: 'Matte Obsidian', hex: '#111111' },
+          { name: 'Heather Ash', hex: '#C7C6C1' }
+        ],
+        packshot: 'assets/pack_n2_sweatpants.jpg',
+        front: 'assets/pack_n2_sweatpants.jpg',
+        back: 'assets/pants_n2_back.jpg',
+        detail: 'assets/pants_n2_detail.jpg',
+        detailAlt: 'assets/pants_n2_pocket.jpg',
+        gallery: [
+          { label: 'Front', src: 'assets/pack_n2_sweatpants.jpg' },
+          { label: 'Back', src: 'assets/pants_n2_back.jpg' },
+          { label: 'Pocket Quote', src: 'assets/pants_n2_pocket.jpg' },
+          { label: 'N2 Stitch', src: 'assets/pants_n2_detail.jpg' }
+        ],
+        note: '"Some versions of me had to die." — Printed subtly on the right back pocket with silver N2 embroidery.',
+        materials: '500 GSM Heavyweight French Terry. Architectural wide-leg drape with metal-tip tonal drawstrings.'
+      },
+      {
+        id: 'fig-pullover',
+        ref: 'N2-006',
+        title: 'As Above, So Below Pullover',
+        category: 'CLUB',
+        price: 235,
+        badge: 'NEW',
+        reviews: 11,
+        stockLeft: 2,
+        desc: 'Warm cream 450 GSM brushed cotton fleece finished with a tactile espresso-brown bouclé sherpa collar and botanical fig etching across the chest.',
+        colors: [
+          { name: 'Cream / Espresso', hex: '#3B271E' },
+          { name: 'Warm Bone', hex: '#EDE9DF' }
+        ],
+        packshot: 'assets/pack_fig_pullover.jpg',
+        front: 'assets/polo_fig_front.jpg',
+        back: 'assets/polo_fig_back.jpg',
+        detail: 'assets/polo_fig_detail.jpg',
+        detailAlt: 'assets/polo_fig_collar.jpg',
+        gallery: [
+          { label: 'Studio', src: 'assets/pack_fig_pullover.jpg' },
+          { label: 'Flat Front', src: 'assets/polo_fig_front.jpg' },
+          { label: 'Fig Print', src: 'assets/polo_fig_detail.jpg' },
+          { label: 'Collar', src: 'assets/polo_fig_collar.jpg' }
+        ],
+        note: '"NOTED2SELF — As Above, So Below." — Botanical fig etching paired with espresso bouclé sherpa collar.',
+        materials: '450 GSM Brushed Fleece Cotton with textured bouclé contrast collar and N2 woven interior tag.'
+      },
+      {
+        id: 'bsclub-polo',
+        ref: 'N2-008',
+        title: 'B$ Club Polo Sweatshirt',
+        category: 'CLUB',
+        price: 225,
+        badge: 'NEW',
+        reviews: 9,
+        stockLeft: 3,
+        desc: 'Heritage rugby-inspired polo sweatshirt in optic white 440 GSM fleece with a deep navy ribbed three-button placket and embroidered club crest.',
+        colors: [
+          { name: 'White / Deep Navy', hex: '#14213D' },
+          { name: 'Obsidian', hex: '#111111' }
+        ],
+        packshot: 'assets/pack_bsclub_polo.jpg',
+        front: 'assets/polo_bsclub_front.jpg',
+        back: 'assets/polo_bsclub_back.jpg',
+        detail: 'assets/polo_bsclub_detail.jpg',
+        detailAlt: 'assets/polo_bsclub_neck.jpg',
+        gallery: [
+          { label: 'Front', src: 'assets/polo_bsclub_front.jpg' },
+          { label: 'Back', src: 'assets/polo_bsclub_back.jpg' },
+          { label: 'Chest Print', src: 'assets/polo_bsclub_detail.jpg' },
+          { label: 'Studio', src: 'assets/pack_bsclub_polo.jpg' }
+        ],
+        note: '"Private Habits & Public Results — NOTED2SELF." — Contrast navy ribbed placket and heritage collar.',
+        materials: '440 GSM Combed Cotton Fleece. Reinforced three-button navy placket, relaxed dropped shoulders.'
+      },
+      {
+        id: 'time-distorts-tee',
+        ref: 'N2-002',
+        title: 'Time Distorts Essence Tee',
+        category: 'GRAPHIC',
+        price: 110,
+        badge: 'NEW',
+        reviews: 16,
+        stockLeft: 5,
+        desc: 'Oversized 320 GSM combed cotton jersey tee featuring our surrealist monochrome melting timepiece and editorial serif manifesto across the back.',
+        colors: [
+          { name: 'Raw White', hex: '#F9F9F7' },
+          { name: 'Washed Black', hex: '#1E1E1E' }
+        ],
+        packshot: 'assets/pack_time_distorts.jpg',
+        front: 'assets/tee_time_distorts_front.jpg',
+        back: 'assets/tee_time_distorts_back.jpg',
+        detail: 'assets/tee_time_distorts_detail.jpg',
+        gallery: [
+          { label: 'Back', src: 'assets/tee_time_distorts_back.jpg' },
+          { label: 'Front', src: 'assets/tee_time_distorts_front.jpg' },
+          { label: 'Artwork', src: 'assets/tee_time_distorts_detail.jpg' },
+          { label: 'Studio', src: 'assets/pack_time_distorts.jpg' }
+        ],
+        note: '"Time distorts everything except essence. Same moment, different perspective."',
+        materials: '320 GSM Heavyweight Combed Cotton Jersey. Oversized boxy cut, high-density screen print.'
+      },
+      {
+        id: 'becoming-tee',
+        ref: 'N2-003',
+        title: 'Becoming Ouroboros Tee',
+        category: 'GRAPHIC',
+        price: 110,
+        badge: 'NEW',
+        reviews: 12,
+        stockLeft: 4,
+        desc: 'Sculptural monochrome back artwork paired with a minimalist Ouroboros chest crest on 320 GSM organic heavyweight cotton.',
+        colors: [
+          { name: 'Raw White', hex: '#F9F9F7' }
+        ],
+        packshot: 'assets/pack_becoming.jpg',
+        front: 'assets/tee_becoming_front.jpg',
+        back: 'assets/tee_becoming_back.jpg',
+        detail: 'assets/tee_becoming_detail.jpg',
+        gallery: [
+          { label: 'Back', src: 'assets/tee_becoming_back.jpg' },
+          { label: 'Front', src: 'assets/tee_becoming_front.jpg' },
+          { label: 'Artwork', src: 'assets/tee_becoming_detail.jpg' },
+          { label: 'Studio', src: 'assets/pack_becoming.jpg' }
+        ],
+        note: '"I become what I leave behind." — Ouroboros chest emblem and sculptural back print.',
+        materials: '320 GSM Heavyweight Organic Cotton. Pre-shrunk boxy fit, double-needle collar rib.'
+      },
+      {
+        id: 'n2-embossed-tee',
+        ref: 'N2-004',
+        title: 'N2 Embossed Heavyweight Tee',
+        category: 'GRAPHIC',
+        price: 120,
+        badge: 'ESSENTIAL',
+        reviews: 21,
+        stockLeft: 6,
+        desc: 'Our foundational 340 GSM interlock cotton silhouette with a 3D tonal embossed N2 chest mark and concealed inner-collar quote.',
+        colors: [
+          { name: 'Optic White', hex: '#FFFFFF' },
+          { name: 'Obsidian', hex: '#111111' }
+        ],
+        packshot: 'assets/pack_n2_embossed.jpg',
+        front: 'assets/tee_n2_front.jpg',
+        back: 'assets/tee_n2_back.jpg',
+        detail: 'assets/tee_n2_detail.jpg',
+        detailAlt: 'assets/tee_n2_collar.jpg',
+        gallery: [
+          { label: 'Front', src: 'assets/tee_n2_front.jpg' },
+          { label: 'Back', src: 'assets/tee_n2_back.jpg' },
+          { label: 'Inner Note', src: 'assets/tee_n2_collar.jpg' },
+          { label: 'Studio', src: 'assets/pack_n2_embossed.jpg' }
+        ],
+        note: '"Some versions of me had to die." — Concealed inner-collar print with 3D tonal embossed N2 chest mark.',
+        materials: '340 GSM Heavyweight Interlock Cotton. Curved hem, tonal side-seam N2 woven tab.'
+      }
+    ];
+
+    const BLOG_STORIES = [
+      {
+        productId: 'quieter-knit',
+        material: '480 GSM Heavyweight Organic Cotton Ribbed Knit, Soft Brushed Interior.',
+        details: 'Raw-Edge Stitched Canvas Quote Patch, Cream N2 Chest Embroidery.',
+        size: 'XS  S  M  L  XL\nRelaxed Boxy Drop',
+        macros: [
+          'assets/knit_navy_detail.jpg',
+          'assets/knit_navy_patch.jpg',
+          'assets/knit_navy_back.jpg'
+        ],
+        centerImg: 'assets/knit_navy_front.jpg',
+        packshot: 'assets/pack_knit_navy.jpg',
+        title: 'NOTED2SELF® — QUIETER RIBBED KNIT',
+        body: 'KNITTED IN 480 GSM HEAVYWEIGHT ORGANIC COTTON — A QUIET ARCHITECTURAL SHELTER BUILT FOR THOSE WHO STOP NEEDING TO BE UNDERSTOOD. EVERY STITCH HOLDS STRUCTURE SEASON AFTER SEASON.',
+        colorLabel: 'DEEP NAVY / OBSIDIAN / WARM BONE',
+        colors: ['#14213D', '#111111', '#EDE9DF'],
+        bottomThumbs: [
+          'assets/knit_navy_front.jpg',
+          'assets/knit_navy_back.jpg',
+          'assets/knit_navy_patch.jpg'
+        ]
+      },
+      {
+        productId: 'lucky-halfzip',
+        material: '460 GSM Loopback Heavyweight Cotton Terry, Matte Black Metal Zip.',
+        details: 'Heritage Espresso Chest Print, Custom N2 Woven Neck Label.',
+        size: 'XS  S  M  L  XL\nStructured Cropped Fit',
+        macros: [
+          'assets/halfzip_lucky_detail.jpg',
+          'assets/halfzip_lucky_neck.jpg',
+          'assets/halfzip_lucky_back.jpg'
+        ],
+        centerImg: 'assets/halfzip_lucky_front.jpg',
+        packshot: 'assets/pack_lucky_halfzip.jpg',
+        title: 'NOTED2SELF® — LUCKY CLUB HALF-ZIP',
+        body: 'DESIGNED FOR PRIVATE HABITS AND PUBLIC RESULTS. STRUCTURED STAND COLLAR WITH MATTE HARDWARE THAT TRANSITIONS EFFORTLESSLY FROM EARLY MORNING SESSIONS TO LATE-NIGHT CITY DRIVES.',
+        colorLabel: 'WARM CREAM / OBSIDIAN BLACK',
+        colors: ['#F3EFE6', '#111111'],
+        bottomThumbs: [
+          'assets/halfzip_lucky_front.jpg',
+          'assets/polo_bsclub_front.jpg',
+          'assets/polo_fig_front.jpg'
+        ]
+      },
+      {
+        productId: 'time-distorts-tee',
+        material: '320 GSM Combed Organic Cotton Jersey, Pre-Shrunk Heavyweight.',
+        details: 'High-Density Monochrome Surrealist Print, Thick Ribbed Collar.',
+        size: 'XS  S  M  L  XL\nOversized Boxy Cut',
+        macros: [
+          'assets/tee_time_distorts_detail.jpg',
+          'assets/tee_n2_collar.jpg',
+          'assets/tee_becoming_detail.jpg'
+        ],
+        centerImg: 'assets/tee_time_distorts_back.jpg',
+        packshot: 'assets/pack_time_distorts.jpg',
+        title: 'NOTED2SELF® — TIME DISTORTS ESSENCE',
+        body: 'SAME MOMENT, DIFFERENT PERSPECTIVE. A MONOCHROME STUDY ON IMPERMANENCE PRINTED ON OUR SIGNATURE 320 GSM RAW WHITE JERSEY FOR WEIGHTY DRAPE AND GALLERY-GRADE CLARITY.',
+        colorLabel: 'RAW WHITE / WASHED BLACK',
+        colors: ['#F9F9F7', '#1E1E1E'],
+        bottomThumbs: [
+          'assets/tee_time_distorts_back.jpg',
+          'assets/tee_becoming_back.jpg',
+          'assets/tee_n2_front.jpg'
+        ]
+      }
+    ];
+
+    const ANNOUNCEMENTS = [
+      'FREE WORLDWIDE SHIPPING ON ALL ORDERS OVER $150',
+      'HASSLE-FREE 30-DAY POSTAGE PAID RETURNS',
+      'CHAPTER 01 — SOME VERSIONS OF ME HAD TO DIE'
+    ];
+
+    const CURRENCY = {
+      USD: { symbol: '$', rate: 1 },
+      EUR: { symbol: '€', rate: 0.92 },
+      GEL: { symbol: '₾', rate: 2.75 }
+    };
+
+    const state = {
+      view: 'home',
+      announcementIdx: 0,
+      currency: 'USD',
+      category: 'ALL',
+      sort: 'featured',
+      justArrivedOffset: 0,
+      blogIdx: 0,
+      activeProductId: 'quieter-knit',
+      pairedBottomId: 'n2-sweatpants',
+      activePhotoIdx: 0,
+      pdpQty: 1,
+      pdpDescExpanded: false,
+      zoom: 1,
+      loupeAlt: false,
+      selectedColorIdx: 0,
+      selectedSize: 'L',
+      popupDismissed: false,
+      cart: [
+        { id: 'quieter-knit', size: 'L', color: 'Deep Navy', qty: 1 },
+        { id: 'n2-sweatpants', size: 'L', color: 'Matte Obsidian', qty: 1 }
+      ]
+    };
+
+    const fmtPrice = (usd) => {
+      const c = CURRENCY[state.currency];
+      return `${c.symbol}${Math.round(usd * c.rate)}`;
+    };
+
+    const getProduct = (id) => PRODUCTS.find(p => p.id === id) || PRODUCTS[0];
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('opacity-0', 'pointer-events-none');
+      t.classList.add('opacity-100');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        t.classList.add('opacity-0', 'pointer-events-none');
+        t.classList.remove('opacity-100');
+      }, 2400);
+    }
+
+    // Hover Mega-Menu
+    let megaCloseTimer = null;
+    function openMegaMenu() {
+      clearTimeout(megaCloseTimer);
+      document.getElementById('megaMenu').classList.add('mega-open');
+      const chev = document.getElementById('megaMenuChevron');
+      if (chev) chev.style.transform = 'rotate(180deg)';
+    }
+    function scheduleCloseMegaMenu() {
+      clearTimeout(megaCloseTimer);
+      megaCloseTimer = setTimeout(() => {
+        document.getElementById('megaMenu').classList.remove('mega-open');
+        const chev = document.getElementById('megaMenuChevron');
+        if (chev) chev.style.transform = 'rotate(0deg)';
+      }, 150);
+    }
+
+    function switchView(view, opts = {}) {
+      state.view = view;
+      ['home', 'collection', 'product'].forEach(v => {
+        const el = document.getElementById(`view-${v}`);
+        el.classList.toggle('hidden', view !== v);
+        el.classList.remove('view-animate');
+        if (view === v) {
+          void el.offsetWidth;
+          el.classList.add('view-animate');
+        }
+      });
+      document.getElementById('view-track').classList.toggle('hidden', view !== 'track');
+      document.getElementById('view-login').classList.toggle('hidden', view !== 'login');
+      document.getElementById('megaMenu').classList.remove('mega-open');
+
+      if (view === 'collection') {
+        if (opts.cat) state.category = opts.cat;
+        renderCollection();
+      }
+      if (view === 'product') {
+        if (opts.productId) {
+          state.activeProductId = opts.productId;
+          state.selectedColorIdx = 0;
+          state.activePhotoIdx = 0;
+          state.pdpQty = 1;
+          state.pdpDescExpanded = false;
+          state.zoom = 1;
+          state.loupeAlt = false;
+        }
+        renderFittingRoom();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Exact Studio Flat-Lay Card Style (Matching image_700caf.png)
+    function productCardHTML(p) {
+      const colorCount = p.colors.length;
+      const metaLine = `Available in 5 sizes${colorCount > 1 ? ` and ${colorCount} colors` : ''}`;
+      return `
+        <div class="product-card group cursor-pointer" data-open-product="${p.id}">
+          <div class="relative aspect-[3/4] overflow-hidden bg-[#F4F4F4] mb-3.5">
+            <img src="${p.packshot}" alt="${p.title}" class="w-full h-full object-cover" />
+            <img src="${p.front === p.packshot ? p.back : p.front}" alt="${p.title} hover view" class="img-hover absolute inset-0 w-full h-full object-cover" />
+            <span class="absolute top-3 left-3 px-2.5 py-1 bg-white text-[#111111] text-[9px] font-semibold tracking-[0.12em] uppercase rounded-[4px] shadow-2xs">${p.badge}</span>
+            <div class="card-actions absolute inset-x-3 bottom-3 flex gap-1.5">
+              <button data-open-product="${p.id}" class="flex-1 py-2 bg-[#111111] text-white text-[10px] font-semibold tracking-impulse uppercase hover:bg-black transition">
+                BUY NOW
+              </button>
+              <button data-quick-add="${p.id}" class="px-3 py-2 bg-white text-[#111111] text-[10px] font-semibold uppercase hover:bg-[#F2F1ED] transition">
+                + Bag
+              </button>
+            </div>
+          </div>
+          <p class="text-[11px] font-bold tracking-[0.06em] uppercase text-[#111111] truncate">${p.title}</p>
+          <p class="text-xs font-medium text-[#111111] mt-1">${fmtPrice(p.price)}</p>
+          <p class="text-[11px] text-[#8A8985] mt-1.5">${metaLine}</p>
+        </div>
+      `;
+    }
+
+    function renderHomeSections() {
+      const start = state.justArrivedOffset;
+      const slice = [];
+      for (let i = 0; i < 4; i++) {
+        slice.push(PRODUCTS[(start + i) % PRODUCTS.length]);
+      }
+      document.getElementById('homeEssentialsGrid').innerHTML = slice.map(productCardHTML).join('');
+      document.getElementById('homeAllNewGrid').innerHTML = PRODUCTS.slice(4, 8).map(productCardHTML).join('');
+    }
+
+    function renderBlogSection() {
+      const story = BLOG_STORIES[state.blogIdx] || BLOG_STORIES[0];
+      document.querySelectorAll('.blog-tab').forEach((btn, idx) => {
+        const active = idx === state.blogIdx;
+        btn.className = `blog-tab px-3.5 py-1.5 rounded-full text-[10px] font-semibold tracking-[0.14em] uppercase transition ${
+          active ? 'bg-[#111111] text-white' : 'bg-[#F4F4F4] text-[#111111] hover:bg-black/10'
+        }`;
+      });
+      document.getElementById('blogMaterial').textContent = story.material;
+      document.getElementById('blogDetails').textContent = story.details;
+      document.getElementById('blogSize').innerHTML = story.size.replace('\n', '<br />');
+      document.getElementById('blogCenterImg').src = story.centerImg;
+      document.getElementById('blogStoryTitle').textContent = story.title;
+      document.getElementById('blogStoryBody').textContent = story.body;
+      document.getElementById('blogColorLabels').textContent = story.colorLabel;
+      document.getElementById('blogColorDots').innerHTML = story.colors.map(hex => `
+        <span class="w-5 h-5 rounded-full border border-black/15" style="background:${hex}"></span>
+      `).join('');
+      document.getElementById('blogCtaBtn').dataset.openProduct = story.productId;
+    }
+
+    function renderCollection() {
+      const titleMap = {
+        ALL: 'All Essentials',
+        KNITWEAR: 'Knitwear',
+        GRAPHIC: 'Graphic Tees',
+        CLUB: 'Club Series',
+        BOTTOMS: 'Bottoms'
+      };
+      document.getElementById('collectionTitle').textContent = titleMap[state.category] || 'All Essentials';
+
+      document.querySelectorAll('.filter-pill').forEach(btn => {
+        const active = btn.dataset.filter === state.category;
+        btn.className = `filter-pill px-3.5 py-1.5 rounded-full text-[11px] font-medium tracking-wider uppercase transition ${
+          active ? 'bg-[#111111] text-white' : 'bg-black/5 text-[#111111] hover:bg-black/10'
+        }`;
+      });
+
+      let list = state.category === 'ALL'
+        ? [...PRODUCTS]
+        : PRODUCTS.filter(p => p.category === state.category);
+
+      if (state.sort === 'price-asc') list.sort((a, b) => a.price - b.price);
+      if (state.sort === 'price-desc') list.sort((a, b) => b.price - a.price);
+
+      document.getElementById('collectionCount').textContent = `${list.length} product${list.length === 1 ? '' : 's'}`;
+      document.getElementById('collectionGrid').innerHTML = list.map(productCardHTML).join('');
+    }
+
+    function renderFittingRoom() {
+      const p = getProduct(state.activeProductId);
+      const paired = getProduct(p.category === 'BOTTOMS' ? 'quieter-knit' : state.pairedBottomId);
+      const gallery = p.gallery || [{ label: 'Front', src: p.front }, { label: 'Back', src: p.back }];
+      const safeIdx = Math.min(state.activePhotoIdx, gallery.length - 1);
+      const activeSlide = gallery[safeIdx];
+
+      const stageImg = document.getElementById('stageMainImg');
+      stageImg.src = activeSlide.src;
+      stageImg.style.transform = `scale(${state.zoom})`;
+
+      const thumbHTML = (isDesktop) => gallery.map((g, idx) => `
+        <button data-select-photo="${idx}" title="${g.label}" class="${isDesktop ? 'w-[72px] h-[92px]' : 'w-16 h-20 shrink-0'} rounded-xl overflow-hidden border-2 bg-white shadow-sm transition relative ${
+          idx === safeIdx ? 'border-[#111111] ring-2 ring-black/15' : 'border-white/80 opacity-75 hover:opacity-100'
+        }">
+          <img src="${g.src}" alt="${g.label}" class="w-full h-full object-cover" />
+          <span class="absolute bottom-0 inset-x-0 bg-black/55 text-white text-[8px] uppercase tracking-wider text-center py-0.5 truncate">${g.label}</span>
+        </button>
+      `).join('');
+      document.getElementById('stageThumbStripDesktop').innerHTML = thumbHTML(true);
+      document.getElementById('stageThumbStripMobile').innerHTML = thumbHTML(false);
+
+      document.getElementById('angleLabel').textContent = activeSlide.label;
+      document.getElementById('angleFrontBtn').className = `px-3 py-1 rounded-full text-[11px] font-medium transition ${
+        safeIdx === 0 ? 'bg-[#111111] text-white' : 'text-[#555450] hover:text-black'
+      }`;
+      document.getElementById('angleBackBtn').className = `px-3 py-1 rounded-full text-[11px] font-medium transition ${
+        safeIdx === 1 ? 'bg-[#111111] text-white' : 'text-[#555450] hover:text-black'
+      }`;
+
+      document.getElementById('stageLoupeImg').src = (state.loupeAlt && p.detailAlt) ? p.detailAlt : p.detail;
+
+      // PDP Right Card
+      document.getElementById('pdpTitle').textContent = p.title;
+      document.getElementById('pdpReviewCount').textContent = `(${p.reviews || 12})`;
+      document.getElementById('pdpPrice').textContent = fmtPrice(p.price);
+      document.getElementById('pdpBtnPrice').textContent = `— ${fmtPrice(p.price * state.pdpQty)}`;
+      document.getElementById('pdpQtyVal').textContent = state.pdpQty;
+      document.getElementById('pdpRef').textContent = `Ref. ${p.ref}`;
+      document.getElementById('pdpStockUrgency').textContent = `Only ${p.stockLeft || 2} left in stock. Order soon.`;
+
+      const descEl = document.getElementById('pdpShortDesc');
+      descEl.textContent = p.desc;
+      descEl.classList.toggle('line-clamp-3', !state.pdpDescExpanded);
+      document.getElementById('pdpReadMoreBtn').textContent = state.pdpDescExpanded ? 'READ LESS −' : 'READ MORE +';
+
+      document.getElementById('pdpNoteBody').textContent = p.note;
+      document.getElementById('pdpMaterialsBody').textContent = p.materials;
+
+      const activeColor = p.colors[state.selectedColorIdx] || p.colors[0];
+      document.getElementById('pdpColorName').textContent = activeColor.name;
+      document.getElementById('pdpColors').innerHTML = p.colors.map((c, idx) => `
+        <button data-select-color="${idx}" title="${c.name}" class="w-6 h-6 rounded-full border-2 flex items-center justify-center transition ${
+          idx === state.selectedColorIdx ? 'border-[#111111] scale-110' : 'border-black/15'
+        }">
+          <span class="w-4 h-4 rounded-full border border-black/10" style="background:${c.hex}"></span>
+        </button>
+      `).join('');
+
+      const sizes = ['XS', 'S', 'M', 'L', 'XL'];
+      document.getElementById('pdpSizes').innerHTML = sizes.map(sz => `
+        <button data-select-size="${sz}" class="w-8 h-8 rounded-full text-[11px] font-medium transition ${
+          sz === state.selectedSize
+            ? 'bg-[#111111] text-white'
+            : 'bg-[#F2F1ED] text-[#111111] hover:bg-black/10'
+        }">${sz}</button>
+      `).join('');
+
+      document.getElementById('wearingStack').innerHTML = `
+        <button data-open-product="${p.id}" class="relative w-16 h-20 rounded-xl overflow-hidden border-2 border-[#111111] bg-[#F4F4F4]">
+          <img src="${p.packshot}" alt="${p.title}" class="w-full h-full object-cover" />
+        </button>
+        <button data-open-product="${paired.id}" class="relative w-16 h-20 rounded-xl overflow-hidden border border-black/10 bg-[#F4F4F4] opacity-75 hover:opacity-100 transition">
+          <img src="${paired.packshot}" alt="${paired.title}" class="w-full h-full object-cover" />
+        </button>
+      `;
+
+      // You May Also Like (4 other items)
+      const recs = PRODUCTS.filter(x => x.id !== p.id).slice(0, 4);
+      document.getElementById('youMayAlsoLikeGrid').innerHTML = recs.map(productCardHTML).join('');
+
+      renderHangerCarousel();
+    }
+
+    function renderHangerCarousel() {
+      const q = (document.getElementById('hangerSearch').value || '').toLowerCase().trim();
+      const filtered = PRODUCTS.filter(p =>
+        p.title.toLowerCase().includes(q) || p.category.toLowerCase().includes(q)
+      );
+      document.getElementById('hangerCarousel').innerHTML = filtered.map(p => `
+        <button data-open-product="${p.id}" class="shrink-0 w-20 text-left group">
+          <div class="w-20 h-24 rounded-2xl overflow-hidden bg-[#F4F4F4] border-2 transition ${
+            p.id === state.activeProductId ? 'border-[#111111]' : 'border-transparent group-hover:border-black/25'
+          }">
+            <img src="${p.packshot}" alt="${p.title}" class="w-full h-full object-cover" />
+          </div>
+          <p class="text-[10px] font-medium text-[#111111] truncate mt-1.5">${p.title}</p>
+        </button>
+      `).join('');
+    }
+
+    function renderCart() {
+      const totalQty = state.cart.reduce((s, item) => s + item.qty, 0);
+      document.getElementById('navBagCount').textContent = totalQty;
+      document.getElementById('fittingBagCount').textContent = totalQty;
+      document.getElementById('drawerBagCount').textContent = totalQty;
+
+      const subtotalUsd = state.cart.reduce((s, item) => s + getProduct(item.id).price * item.qty, 0);
+      document.getElementById('cartSubtotal').textContent = fmtPrice(subtotalUsd);
+
+      const pct = Math.min(100, (subtotalUsd / 150) * 100);
+      document.getElementById('shippingProgressBar').style.width = `${pct}%`;
+      document.getElementById('shippingProgressText').textContent =
+        subtotalUsd >= 150
+          ? 'You unlocked complimentary worldwide shipping.'
+          : `Add ${fmtPrice(150 - subtotalUsd)} more for complimentary worldwide shipping.`;
+
+      const listEl = document.getElementById('cartItemsList');
+      if (!state.cart.length) {
+        listEl.innerHTML = `<div class="text-center py-12 text-xs text-[#6B6A66]">Your bag is empty.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = state.cart.map((item, idx) => {
+        const p = getProduct(item.id);
+        return `
+          <div class="flex gap-3.5 pb-4 border-b border-black/8">
+            <img src="${p.packshot}" alt="${p.title}" class="w-16 h-20 rounded-xl object-cover bg-[#F4F4F4] shrink-0" />
+            <div class="flex-1 min-w-0">
+              <div class="flex items-start justify-between gap-2">
+                <p class="text-xs font-semibold text-[#111111] truncate">${p.title}</p>
+                <button data-cart-remove="${idx}" class="text-[11px] text-[#888680] hover:text-black">Remove</button>
+              </div>
+              <p class="text-[11px] text-[#6B6A66] mt-0.5">${item.color} / Size ${item.size}</p>
+              <div class="flex items-center justify-between mt-3">
+                <div class="flex items-center border border-black/15 rounded-full">
+                  <button data-cart-dec="${idx}" class="px-2.5 py-0.5 text-xs hover:bg-black/5 rounded-l-full">&minus;</button>
+                  <span class="px-2 text-xs font-medium">${item.qty}</span>
+                  <button data-cart-inc="${idx}" class="px-2.5 py-0.5 text-xs hover:bg-black/5 rounded-r-full">+</button>
+                </div>
+                <span class="text-xs font-semibold">${fmtPrice(p.price * item.qty)}</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function addToCart(productId, size = 'L', color = null, qty = 1) {
+      const p = getProduct(productId);
+      const col = color || p.colors[0].name;
+      const existing = state.cart.find(i => i.id === productId && i.size === size && i.color === col);
+      if (existing) existing.qty += qty;
+      else state.cart.push({ id: productId, size, color: col, qty });
+      renderCart();
+      showToast(`Added ${qty}× ${p.title} (${size}) to bag`);
+    }
+
+    function renderSearch(query = '') {
+      const q = query.toLowerCase().trim();
+      const matches = PRODUCTS.filter(p =>
+        !q || p.title.toLowerCase().includes(q) || p.category.toLowerCase().includes(q) || p.note.toLowerCase().includes(q)
+      );
+      document.getElementById('searchResults').innerHTML = matches.length
+        ? matches.map(p => `
+            <button data-open-product="${p.id}" class="flex items-center gap-3 p-2 rounded-xl hover:bg-[#F2F1ED] text-left transition">
+              <img src="${p.packshot}" alt="${p.title}" class="w-12 h-16 rounded-lg object-cover bg-[#F4F4F4]" />
+              <div class="min-w-0">
+                <p class="text-xs font-semibold text-[#111111] truncate">${p.title}</p>
+                <p class="text-[11px] text-[#6B6A66]">${p.category} &middot; ${fmtPrice(p.price)}</p>
+              </div>
+            </button>
+          `).join('')
+        : `<p class="col-span-2 text-center py-8 text-xs text-[#6B6A66]">No garments matched "${query}".</p>`;
+    }
+
+    // Event Delegation
+    document.addEventListener('click', (e) => {
+      const quickAdd = e.target.closest('[data-quick-add]');
+      if (quickAdd) {
+        e.stopPropagation();
+        addToCart(quickAdd.dataset.quickAdd);
+        return;
+      }
+
+      const openProd = e.target.closest('[data-open-product]');
+      if (openProd) {
+        document.getElementById('searchModal').classList.add('hidden');
+        switchView('product', { productId: openProd.dataset.openProduct });
+        return;
+      }
+
+      const viewBtn = e.target.closest('[data-view]');
+      if (viewBtn) {
+        switchView(viewBtn.dataset.view, { cat: viewBtn.dataset.cat });
+        return;
+      }
+
+      const scrollBtn = e.target.closest('[data-nav-scroll]');
+      if (scrollBtn) {
+        const targetId = scrollBtn.dataset.navScroll;
+        if (state.view !== 'home') switchView('home');
+        setTimeout(() => {
+          const el = document.getElementById(targetId);
+          if (el) el.scrollIntoView({ behavior: 'smooth' });
+        }, 120);
+        return;
+      }
+
+      const blogTab = e.target.closest('[data-blog-idx]');
+      if (blogTab) {
+        state.blogIdx = Number(blogTab.dataset.blogIdx);
+        renderBlogSection();
+        return;
+      }
+
+      const filterBtn = e.target.closest('[data-filter]');
+      if (filterBtn) {
+        state.category = filterBtn.dataset.filter;
+        renderCollection();
+        return;
+      }
+
+      const photoBtn = e.target.closest('[data-select-photo]');
+      if (photoBtn) {
+        state.activePhotoIdx = Number(photoBtn.dataset.selectPhoto);
+        renderFittingRoom();
+        return;
+      }
+
+      const colorBtn = e.target.closest('[data-select-color]');
+      if (colorBtn) {
+        state.selectedColorIdx = Number(colorBtn.dataset.selectColor);
+        renderFittingRoom();
+        return;
+      }
+
+      const sizeBtn = e.target.closest('[data-select-size]');
+      if (sizeBtn) {
+        state.selectedSize = sizeBtn.dataset.selectSize;
+        renderFittingRoom();
+        return;
+      }
+
+      const accTrigger = e.target.closest('.accordion-trigger');
+      if (accTrigger) {
+        accTrigger.closest('.accordion-item').classList.toggle('open');
+        return;
+      }
+
+      const incBtn = e.target.closest('[data-cart-inc]');
+      if (incBtn) {
+        state.cart[Number(incBtn.dataset.cartInc)].qty += 1;
+        renderCart();
+        return;
+      }
+
+      const decBtn = e.target.closest('[data-cart-dec]');
+      if (decBtn) {
+        const i = Number(decBtn.dataset.cartDec);
+        if (state.cart[i].qty > 1) state.cart[i].qty -= 1;
+        else state.cart.splice(i, 1);
+        renderCart();
+        return;
+      }
+
+      const remBtn = e.target.closest('[data-cart-remove]');
+      if (remBtn) {
+        state.cart.splice(Number(remBtn.dataset.cartRemove), 1);
+        renderCart();
+        return;
+      }
+
+      const mobNav = e.target.closest('[data-mobile-nav]');
+      if (mobNav) {
+        document.getElementById('mobileDrawer').classList.add('hidden');
+        const val = mobNav.dataset.mobileNav;
+        if (val === 'home') switchView('home');
+        else if (val === 'fitting') switchView('product', { productId: state.activeProductId });
+        else if (val === 'track') switchView('track');
+        else if (val === 'login') switchView('login');
+        else if (val.startsWith('collection:')) switchView('collection', { cat: val.split(':')[1] });
+        return;
+      }
+
+      const infoBtn = e.target.closest('[data-open-info]');
+      if (infoBtn) {
+        const map = {
+          care: ['Garment Care', 'Wash heavyweight cotton garments inside out at 30°C on a gentle cycle. Lay flat to dry to preserve 480 GSM structure, stitched back patches, and N2 embroidery.'],
+          store: ['Find a Store', 'NOTED2SELF. Atelier & Flagship Showroom — Tbilisi & Worldwide Online. Private fittings by appointment.'],
+          support: ['Customer Care', 'Need sizing advice or order assistance? Reach our studio concierge 24/7 or use the AI Fitting Room for instant size calibration.'],
+          blog1: ['Defying The Noise: Quiet Silhouettes', 'Chapter 01 was engineered for individuals who prefer structural weight over loud logos. Every silhouette balances dropped shoulders with 320–500 GSM organic cotton.'],
+          blog2: ['Inside Our Portuguese Atelier', 'Partnering with a family-run textile mill in Porto, Portugal, each Quieter Ribbed Knit is knitted at 480 GSM, enzyme-washed, and finished with raw-edge stitched canvas patches.'],
+          blog3: ['BTS: Private Habits & Public Results', 'Shot on location across European stone architecture, the Club Series blends heritage rugby collars with contemporary boxy streetwear proportions.']
+        };
+        const [title, body] = map[infoBtn.dataset.openInfo] || map.care;
+        document.getElementById('infoModalTitle').textContent = title;
+        document.getElementById('infoModalBody').textContent = body;
+        document.getElementById('infoModal').classList.remove('hidden');
+      }
+    });
+
+    // Hover Mega-Menu
+    const dropWrap = document.getElementById('clothingDropdownWrap');
+    const megaMenu = document.getElementById('megaMenu');
+    dropWrap.addEventListener('mouseenter', openMegaMenu);
+    dropWrap.addEventListener('mouseleave', scheduleCloseMegaMenu);
+    megaMenu.addEventListener('mouseenter', openMegaMenu);
+    megaMenu.addEventListener('mouseleave', scheduleCloseMegaMenu);
+    document.getElementById('megaMenuTrigger').addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (megaMenu.classList.contains('mega-open')) scheduleCloseMegaMenu();
+      else openMegaMenu();
+    });
+
+    // Just Arrived Carousel Arrows
+    document.getElementById('justArrivedPrev').addEventListener('click', () => {
+      state.justArrivedOffset = (state.justArrivedOffset - 1 + PRODUCTS.length) % PRODUCTS.length;
+      renderHomeSections();
+    });
+    document.getElementById('justArrivedNext').addEventListener('click', () => {
+      state.justArrivedOffset = (state.justArrivedOffset + 1) % PRODUCTS.length;
+      renderHomeSections();
+    });
+
+    document.getElementById('prevAnnouncement').addEventListener('click', () => {
+      state.announcementIdx = (state.announcementIdx - 1 + ANNOUNCEMENTS.length) % ANNOUNCEMENTS.length;
+      document.getElementById('announcementText').textContent = ANNOUNCEMENTS[state.announcementIdx];
+    });
+    document.getElementById('nextAnnouncement').addEventListener('click', () => {
+      state.announcementIdx = (state.announcementIdx + 1) % ANNOUNCEMENTS.length;
+      document.getElementById('announcementText').textContent = ANNOUNCEMENTS[state.announcementIdx];
+    });
+
+    document.getElementById('currencySelect').addEventListener('change', (e) => {
+      state.currency = e.target.value;
+      renderHomeSections();
+      renderCollection();
+      renderFittingRoom();
+      renderCart();
+      showToast(`Currency switched to ${state.currency}`);
+    });
+
+    document.getElementById('sortSelect').addEventListener('change', (e) => {
+      state.sort = e.target.value;
+      renderCollection();
+    });
+
+    document.getElementById('megaMenuFittingBtn').addEventListener('click', () => switchView('product', { productId: 'quieter-knit' }));
+    document.getElementById('navAiFittingBtn').addEventListener('click', () => switchView('product', { productId: state.activeProductId }));
+    document.getElementById('heroAiFittingBtn').addEventListener('click', () => switchView('product', { productId: 'quieter-knit' }));
+    document.getElementById('footerFittingBtn').addEventListener('click', () => switchView('product', { productId: state.activeProductId }));
+    document.getElementById('fittingBackBtn').addEventListener('click', () => switchView('home'));
+
+
+
+    // AI Fitting Room & PDP Controls
+    document.getElementById('zoomInBtn').addEventListener('click', () => {
+      state.zoom = Math.min(1.5, +(state.zoom + 0.25).toFixed(2));
+      document.getElementById('stageMainImg').style.transform = `scale(${state.zoom})`;
+    });
+    document.getElementById('zoomOutBtn').addEventListener('click', () => {
+      state.zoom = Math.max(1, +(state.zoom - 0.25).toFixed(2));
+      document.getElementById('stageMainImg').style.transform = `scale(${state.zoom})`;
+    });
+    const flipAngle = () => {
+      const p = getProduct(state.activeProductId);
+      const len = (p.gallery && p.gallery.length) || 2;
+      state.activePhotoIdx = (state.activePhotoIdx + 1) % len;
+      renderFittingRoom();
+    };
+    document.getElementById('rotateAngleBtn').addEventListener('click', flipAngle);
+    document.getElementById('rotate360Bar').addEventListener('click', flipAngle);
+    document.getElementById('angleFrontBtn').addEventListener('click', () => { state.activePhotoIdx = 0; renderFittingRoom(); });
+    document.getElementById('angleBackBtn').addEventListener('click', () => { state.activePhotoIdx = 1; renderFittingRoom(); });
+    document.getElementById('loupeBtn').addEventListener('click', () => {
+      state.loupeAlt = !state.loupeAlt;
+      renderFittingRoom();
+    });
+    document.getElementById('hangerSearch').addEventListener('input', renderHangerCarousel);
+
+    document.getElementById('pdpReadMoreBtn').addEventListener('click', () => {
+      state.pdpDescExpanded = !state.pdpDescExpanded;
+      renderFittingRoom();
+    });
+    document.getElementById('pdpQtyDec').addEventListener('click', () => {
+      state.pdpQty = Math.max(1, state.pdpQty - 1);
+      renderFittingRoom();
+    });
+    document.getElementById('pdpQtyInc').addEventListener('click', () => {
+      state.pdpQty = Math.min(10, state.pdpQty + 1);
+      renderFittingRoom();
+    });
+
+    document.getElementById('confirmParamsBtn').addEventListener('click', () => {
+      const chest = Number(document.getElementById('paramChest').value) || 98;
+      const height = Number(document.getElementById('paramHeight').value) || 180;
+      let rec = 'M';
+      if (chest < 90 && height < 170) rec = 'XS';
+      else if (chest < 96 && height < 176) rec = 'S';
+      else if (chest < 102 && height < 182) rec = 'M';
+      else if (chest < 110 && height < 190) rec = 'L';
+      else rec = 'XL';
+      state.selectedSize = rec;
+      document.getElementById('fitRecommendBadge').textContent = `Recommended: Size ${rec}`;
+      renderFittingRoom();
+      showToast(`Parameters saved — Size ${rec} selected for optimal drape`);
+    });
+
+    document.getElementById('pdpAddToBagBtn').addEventListener('click', () => {
+      const p = getProduct(state.activeProductId);
+      const col = (p.colors[state.selectedColorIdx] || p.colors[0]).name;
+      addToCart(p.id, state.selectedSize, col, state.pdpQty);
+      document.getElementById('cartOverlay').classList.remove('hidden');
+    });
+
+    document.getElementById('pdpBuyNowBtn').addEventListener('click', () => {
+      const p = getProduct(state.activeProductId);
+      const col = (p.colors[state.selectedColorIdx] || p.colors[0]).name;
+      addToCart(p.id, state.selectedSize, col, state.pdpQty);
+      showToast(`Express checkout ready for ${p.title}`);
+    });
+
+    // Entry Newsletter Pop-Up Logic
+    const closePopup = () => {
+      state.popupDismissed = true;
+      document.getElementById('newsletterPopup').classList.add('hidden');
+    };
+    document.getElementById('closePopupX').addEventListener('click', closePopup);
+    document.getElementById('popupNoThanks').addEventListener('click', closePopup);
+    document.getElementById('newsletterPopup').addEventListener('click', (e) => {
+      if (e.target.id === 'newsletterPopup') closePopup();
+    });
+    document.getElementById('popupNewsletterForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      document.getElementById('popupEmailInput').value = '';
+      closePopup();
+      showToast('Subscribed — 10% welcome code sent to your inbox');
+    });
+    setTimeout(() => {
+      if (!state.popupDismissed) {
+        document.getElementById('newsletterPopup').classList.remove('hidden');
+      }
+    }, 1200);
+
+    // Drawers & Modals
+    document.getElementById('openBagBtn').addEventListener('click', () => document.getElementById('cartOverlay').classList.remove('hidden'));
+    document.getElementById('fittingBagPill').addEventListener('click', () => document.getElementById('cartOverlay').classList.remove('hidden'));
+    document.getElementById('closeCartBtn').addEventListener('click', () => document.getElementById('cartOverlay').classList.add('hidden'));
+    document.getElementById('cartOverlay').addEventListener('click', (e) => {
+      if (e.target.id === 'cartOverlay') document.getElementById('cartOverlay').classList.add('hidden');
+    });
+    document.getElementById('checkoutBtn').addEventListener('click', () => {
+      document.getElementById('cartOverlay').classList.add('hidden');
+      showToast('Order summary prepared — ready for checkout');
+    });
+
+    document.getElementById('openSearchBtn').addEventListener('click', () => {
+      document.getElementById('searchModal').classList.remove('hidden');
+      renderSearch('');
+      document.getElementById('searchInput').focus();
+    });
+    document.getElementById('closeSearchBtn').addEventListener('click', () => document.getElementById('searchModal').classList.add('hidden'));
+    document.getElementById('searchModal').addEventListener('click', (e) => {
+      if (e.target.id === 'searchModal') document.getElementById('searchModal').classList.add('hidden');
+    });
+    document.getElementById('searchInput').addEventListener('input', (e) => renderSearch(e.target.value));
+
+    document.getElementById('openMobileMenu').addEventListener('click', () => document.getElementById('mobileDrawer').classList.remove('hidden'));
+    document.getElementById('closeMobileMenu').addEventListener('click', () => document.getElementById('mobileDrawer').classList.add('hidden'));
+    document.getElementById('mobileDrawer').addEventListener('click', (e) => {
+      if (e.target.id === 'mobileDrawer') document.getElementById('mobileDrawer').classList.add('hidden');
+    });
+
+    document.getElementById('closeInfoModal').addEventListener('click', () => document.getElementById('infoModal').classList.add('hidden'));
+    document.getElementById('infoModal').addEventListener('click', (e) => {
+      if (e.target.id === 'infoModal') document.getElementById('infoModal').classList.add('hidden');
+    });
+
+    document.getElementById('newsletterForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      document.getElementById('newsletterEmail').value = '';
+      showToast('Welcome to NOTED2SELF. Chapter 01');
+    });
+
+    // ==================== ITEM OF THE WEEK INTERACTIVITY ====================
+    const iotwSlides = [
+      'assets/knit_navy_patch.jpg',
+      'assets/knit_navy_front.jpg',
+      'assets/knit_navy_back.jpg',
+      'assets/knit_navy_detail.jpg'
+    ];
+    let iotwIdx = 0;
+    let iotwSize = 'L';
+    let iotwColor = 'Deep Navy';
+    let iotwQty = 1;
+
+    function updateIotwImages() {
+      document.getElementById('iotwImgLeft').src = iotwSlides[iotwIdx % iotwSlides.length];
+      document.getElementById('iotwImgRight').src = iotwSlides[(iotwIdx + 1) % iotwSlides.length];
+    }
+    document.getElementById('iotwPrevBtn').addEventListener('click', () => {
+      iotwIdx = (iotwIdx - 1 + iotwSlides.length) % iotwSlides.length;
+      updateIotwImages();
+    });
+    document.getElementById('iotwNextBtn').addEventListener('click', () => {
+      iotwIdx = (iotwIdx + 1) % iotwSlides.length;
+      updateIotwImages();
+    });
+    document.querySelectorAll('[data-iotw-size]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        iotwSize = btn.dataset.iotwSize;
+        document.getElementById('iotwSizeLabel').textContent = iotwSize;
+        document.querySelectorAll('.iotw-sz').forEach(b => {
+          const active = b.dataset.iotwSize === iotwSize;
+          b.className = `iotw-sz w-9 h-9 border text-[11px] font-medium transition ${active ? 'border-black bg-[#111111] text-white' : 'border-black/20 hover:border-black'}`;
+        });
+      });
+    });
+    document.querySelectorAll('[data-iotw-color]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        iotwColor = btn.dataset.iotwColor;
+        document.getElementById('iotwColorLabel').textContent = iotwColor.toUpperCase();
+        document.querySelectorAll('.iotw-col').forEach(b => {
+          const active = b.dataset.iotwColor === iotwColor;
+          b.className = `iotw-col w-6 h-6 rounded-full p-0.5 ${active ? 'border-2 border-[#111111]' : 'border border-black/20'}`;
+        });
+      });
+    });
+    document.getElementById('iotwQtyDec').addEventListener('click', () => {
+      iotwQty = Math.max(1, iotwQty - 1);
+      document.getElementById('iotwQtyVal').textContent = iotwQty;
+    });
+    document.getElementById('iotwQtyInc').addEventListener('click', () => {
+      iotwQty = Math.min(10, iotwQty + 1);
+      document.getElementById('iotwQtyVal').textContent = iotwQty;
+    });
+    document.getElementById('iotwAddBtn').addEventListener('click', () => {
+      for (let i = 0; i < iotwQty; i++) addToCart('quieter-knit', iotwSize, iotwColor);
+      document.getElementById('cartOverlay').classList.remove('hidden');
+    });
+    document.getElementById('iotwBuyNowBtn').addEventListener('click', () => {
+      addToCart('quieter-knit', iotwSize, iotwColor);
+      document.getElementById('cartOverlay').classList.remove('hidden');
+      showToast('Express checkout ready for Quieter Ribbed Knit');
+    });
+
+    // ==================== PORTUGAL TEXTILE MILL MAP (LEAFLET + ESRI) ====================
+    let portugalMapInstance = null;
+    function initPortugalMap() {
+      const mapEl = document.getElementById('portugalMap');
+      if (!mapEl || typeof L === 'undefined' || portugalMapInstance) return;
+      const millCoords = [41.5317, -8.6151];
+      portugalMapInstance = L.map('portugalMap', { scrollWheelZoom: false }).setView([39.8, -8.2], 6);
+      L.tileLayer('https://services.arcgisonline.com/arcgis/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
+        attribution: 'Tiles &copy; Esri',
+        maxZoom: 18
+      }).addTo(portugalMapInstance);
+      const pinIcon = L.divIcon({
+        className: 'n2-map-pin',
+        html: '<div style="background:#111111;color:#fff;padding:6px 12px;border-radius:999px;font-size:10px;font-weight:700;letter-spacing:0.12em;white-space:nowrap;box-shadow:0 8px 20px rgba(0,0,0,0.35);border:2px solid #fff;">N2&reg; FABRIC MILL &middot; BARCELOS, PORTO</div>',
+        iconSize: [210, 30],
+        iconAnchor: [105, 15]
+      });
+      L.marker(millCoords, { icon: pinIcon })
+        .addTo(portugalMapInstance)
+        .bindPopup('<strong>NOTED2SELF. Partner Textile Mill</strong><br/>Barcelos / Porto District, Portugal<br/>320–500 GSM Organic Cotton &amp; Knitwear')
+        .openPopup();
+      setTimeout(() => { if (portugalMapInstance) portugalMapInstance.invalidateSize(); }, 350);
+    }
+
+    // ==================== AUTO-FILLING LOADING BAR TESTIMONIALS ====================
+    const TESTIMONIALS = [
+      { name: 'Paulina Mertzel', quote: 'I was a non believer at first, fully changed my mind. The brand, the aesthetic, the quality. It’s all amazing, I’m hooked.' },
+      { name: 'Luka M.', quote: 'The weight on the Quieter Ribbed Knit feels like a true luxury house piece. The stitched quote patch on the back gets asked about everywhere.' },
+      { name: 'Daniel K.', quote: 'Used the AI Fitting Room with my chest and height measurements — Size L hit the exact relaxed boxy drape I wanted on the Lucky Club Half-Zip.' },
+      { name: 'Sandro G.', quote: 'Finally wide-leg sweatpants that actually hold structure at the hem. Heavy 500 GSM Portuguese cotton and clean silver N2 embroidery.' },
+      { name: 'Nino T.', quote: 'Minimalist packaging, fast delivery, and the As Above, So Below pullover collar texture is unreal in person.' }
+    ];
+    let testiIdx = 0;
+    let testiProgress = 0;
+    const TESTI_DURATION_MS = 4500;
+    let testiInterval = null;
+
+    function renderTestimonials() {
+      const track = document.getElementById('testimonialTrack');
+      track.innerHTML = TESTIMONIALS.map(t => `
+        <div class="w-full md:w-1/3 shrink-0 px-4 sm:px-6">
+          <p class="text-sm font-medium text-[#111111] mb-3">${t.name}</p>
+          <p class="text-xs sm:text-[13px] text-[#33322F] leading-relaxed">&ldquo;${t.quote}&rdquo;</p>
+        </div>
+      `).join('');
+    }
+    function advanceTestimonial(nextIndex = null) {
+      const maxStart = window.innerWidth >= 768 ? Math.max(1, TESTIMONIALS.length - 2) : TESTIMONIALS.length;
+      testiIdx = nextIndex !== null ? nextIndex % maxStart : (testiIdx + 1) % maxStart;
+      const stepPct = window.innerWidth >= 768 ? (100 / 3) : 100;
+      document.getElementById('testimonialTrack').style.transform = `translateX(-${testiIdx * stepPct}%)`;
+      testiProgress = 0;
+    }
+    function startTestimonialTimer() {
+      clearInterval(testiInterval);
+      const fill = document.getElementById('testimonialProgressFill');
+      testiInterval = setInterval(() => {
+        testiProgress += 50;
+        const pct = Math.min(100, (testiProgress / TESTI_DURATION_MS) * 100);
+        if (fill) fill.style.width = `${pct}%`;
+        if (testiProgress >= TESTI_DURATION_MS) {
+          advanceTestimonial();
+        }
+      }, 50);
+    }
+    document.getElementById('testimonialProgressTrack').addEventListener('click', () => {
+      advanceTestimonial();
+    });
+    document.getElementById('testiNextBtn').addEventListener('click', () => {
+      advanceTestimonial();
+    });
+    document.getElementById('testiPrevBtn').addEventListener('click', () => {
+      const maxStart = window.innerWidth >= 768 ? Math.max(1, TESTIMONIALS.length - 2) : TESTIMONIALS.length;
+      advanceTestimonial((testiIdx - 1 + maxStart) % maxStart);
+    });
+
+    // ==================== WHATSAPP CONCIERGE WIDGET ====================
+    const waChatBox = document.getElementById('waChatBox');
+    const waMessages = document.getElementById('waMessages');
+    const appendWaMsg = (text, fromUser) => {
+      const div = document.createElement('div');
+      div.className = fromUser
+        ? 'ml-auto bg-[#111111] text-white rounded-2xl rounded-tr-sm px-3.5 py-2 max-w-[85%]'
+        : 'bg-white text-[#111111] rounded-2xl rounded-tl-sm px-3.5 py-2 shadow-xs max-w-[88%]';
+      div.textContent = text;
+      waMessages.appendChild(div);
+      waMessages.scrollTop = waMessages.scrollHeight;
+    };
+    const sendWa = (text) => {
+      if (!text.trim()) return;
+      appendWaMsg(text.trim(), true);
+      setTimeout(() => {
+        appendWaMsg('მადლობა მოწერისთვის! NOTED2SELF.-ის კონსიერჟი მალე გიპასუხებთ WhatsApp-ზე.', false);
+      }, 450);
+    };
+    document.getElementById('waFloatBtn').addEventListener('click', () => waChatBox.classList.toggle('hidden'));
+    document.getElementById('closeWaChat').addEventListener('click', () => waChatBox.classList.add('hidden'));
+    document.getElementById('waForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const inp = document.getElementById('waInput');
+      sendWa(inp.value);
+      inp.value = '';
+    });
+    document.querySelectorAll('[data-wa-quick]').forEach(btn => {
+      btn.addEventListener('click', () => sendWa(btn.dataset.waQuick));
+    });
+
+    // ==================== TRACK ORDER & DEDICATED LOGIN SUB-PAGES ====================
+    document.getElementById('fillDemoTrackBtn').addEventListener('click', () => {
+      document.getElementById('trackOrderNum').value = 'N2-2026-8419';
+      document.getElementById('trackOrderEmail').value = 'member@noted2self.com';
+      document.getElementById('trackResId').textContent = 'Order #N2-2026-8419';
+      document.getElementById('trackResultBox').classList.remove('hidden');
+      showToast('Live shipment loaded from Porto, Portugal');
+    });
+    document.getElementById('trackOrderForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const num = document.getElementById('trackOrderNum').value.trim() || 'N2-2026-8419';
+      document.getElementById('trackResId').textContent = `Order #${num.toUpperCase()}`;
+      document.getElementById('trackResultBox').classList.remove('hidden');
+      showToast(`Tracking ${num.toUpperCase()}`);
+    });
+
+    let authMode = 'signin';
+    const setAuthMode = (mode) => {
+      authMode = mode;
+      const isReg = mode === 'register';
+      document.getElementById('authNameWrap').classList.toggle('hidden', !isReg);
+      document.getElementById('authHeading').textContent = isReg ? 'Create your account' : 'Welcome back';
+      document.getElementById('authSubtext').textContent = isReg
+        ? 'Join NOTED2SELF. for private drop access and order tracking.'
+        : 'Enter your credentials to access your orders and saved fit profile.';
+      document.getElementById('authSubmitBtn').textContent = isReg ? 'Create Account' : 'Sign In';
+      document.getElementById('authTabSignIn').className = isReg
+        ? 'text-xs font-medium tracking-[0.16em] uppercase text-[#888680] hover:text-black pb-3 -mb-[13px]'
+        : 'text-xs font-semibold tracking-[0.16em] uppercase text-[#111111] border-b-2 border-[#111111] pb-3 -mb-[13px]';
+      document.getElementById('authTabRegister').className = isReg
+        ? 'text-xs font-semibold tracking-[0.16em] uppercase text-[#111111] border-b-2 border-[#111111] pb-3 -mb-[13px]'
+        : 'text-xs font-medium tracking-[0.16em] uppercase text-[#888680] hover:text-black pb-3 -mb-[13px]';
+    };
+    document.getElementById('authTabSignIn').addEventListener('click', () => setAuthMode('signin'));
+    document.getElementById('authTabRegister').addEventListener('click', () => setAuthMode('register'));
+    document.getElementById('loginForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = document.getElementById('authEmail').value.trim();
+      const name = document.getElementById('authName').value.trim() || email.split('@')[0];
+      document.getElementById('memberWelcome').textContent = `Welcome, ${name}`;
+      document.getElementById('loginFormWrap').classList.add('hidden');
+      document.getElementById('memberDashboardWrap').classList.remove('hidden');
+      showToast('Signed in to NOTED2SELF.');
+    });
+    document.getElementById('signOutBtn').addEventListener('click', () => {
+      document.getElementById('memberDashboardWrap').classList.add('hidden');
+      document.getElementById('loginFormWrap').classList.remove('hidden');
+      showToast('Signed out');
+    });
+
+    function renderEditorialStrip() {
+      const slides = [
+        { type: 'photo', id: 'lucky-halfzip', src: 'assets/halfzip_lucky_front.jpg', tag: 'LUCKY CLUB' },
+        { type: 'photo', id: 'quieter-knit', src: 'assets/knit_navy_front.jpg', tag: 'QUIETER KNIT' },
+        { type: 'family' },
+        { type: 'photo', id: 'bsclub-polo', src: 'assets/banner_club.jpg', tag: 'B$ CLUB' },
+        { type: 'photo', id: 'becoming-tee', src: 'assets/banner_graphic.jpg', tag: 'BECOMING' },
+        { type: 'photo', id: 'time-distorts-tee', src: 'assets/banner_essence.jpg', tag: 'ESSENCE' },
+        { type: 'photo', id: 'n2-sweatpants', src: 'assets/pants_n2_front.jpg', tag: 'WIDE-LEG N2' },
+        { type: 'photo', id: 'fig-pullover', src: 'assets/polo_fig_front.jpg', tag: 'AS ABOVE' },
+        { type: 'photo', id: 'quieter-knit', src: 'assets/knit_navy_patch.jpg', tag: 'NOTE № 07' }
+      ];
+      const all = [...slides, ...slides];
+      document.getElementById('editorialTrack').innerHTML = all.map(item => {
+        if (item.type === 'family') {
+          return `
+            <div class="editorial-slide-card relative w-[220px] sm:w-[260px] lg:w-[300px] aspect-[4/5] shrink-0 bg-[#1E1E1E] border-r border-white/10 text-white flex flex-col items-center justify-center p-6 text-center select-none">
+              <div class="leading-none">
+                <p class="text-[32px] sm:text-[38px] font-normal tracking-[-0.02em] text-white leading-[1.02]">Join the</p>
+                <p class="font-serif-editorial italic text-[44px] sm:text-[54px] font-normal text-white/95 leading-[0.86] -mt-0.5">family</p>
+              </div>
+              <button data-follow-family="true" class="mt-9 inline-flex items-center gap-2 pb-1.5 border-b border-white/85 text-[11px] font-medium tracking-[0.16em] uppercase text-white hover:opacity-75 transition">
+                <i data-lucide="instagram" class="w-3.5 h-3.5"></i>
+                <span>FOLLOW US</span>
+              </button>
+            </div>
+          `;
+        }
+        return `
+          <button data-open-product="${item.id}" class="editorial-slide-card relative w-[220px] sm:w-[260px] lg:w-[300px] aspect-[4/5] shrink-0 overflow-hidden bg-[#111111] border-r border-white/10 group text-left">
+            <img src="${item.src}" alt="${item.tag}" class="w-full h-full object-cover object-top" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition duration-300"></div>
+            <span class="absolute bottom-3 left-3 text-[10px] tracking-[0.18em] uppercase text-white opacity-0 group-hover:opacity-100 transition duration-300">${item.tag} &rarr;</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    let editorialSpeedBoost = false;
+    document.getElementById('editorialNextBtn').addEventListener('click', () => {
+      const track = document.getElementById('editorialTrack');
+      editorialSpeedBoost = !editorialSpeedBoost;
+      track.style.animationDuration = editorialSpeedBoost ? '14s' : '36s';
+      showToast(editorialSpeedBoost ? 'Editorial slide: Fast' : 'Editorial slide: Normal');
+    });
+
+    // Live Drop Countdown Timer (ticks every second)
+    const dropTargetMs = Date.now() + ((28 * 86400) + (2 * 3600) + (49 * 60) + 6) * 1000;
+    function updateCountdown() {
+      const diff = Math.max(0, dropTargetMs - Date.now());
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const sec = Math.floor((diff % 60000) / 1000);
+      const pad = (n) => String(n).padStart(2, '0');
+      document.getElementById('cdDays').textContent = pad(d);
+      document.getElementById('cdHours').textContent = pad(h);
+      document.getElementById('cdMinutes').textContent = pad(m);
+      document.getElementById('cdSeconds').textContent = pad(sec);
+    }
+    clearInterval(window._dropTimer);
+    updateCountdown();
+    window._dropTimer = setInterval(updateCountdown, 1000);
+
+
+
+    // Size Guide Tables (Dual INCHES / CM matching reference)
+    const SIZE_GUIDES = {
+      tops: {
+        headers: ['CHEST', 'LENGTH', 'SHOULDER'],
+        rows: [
+          { size: 'XS', vals: ['44', '112', '26.5', '67', '20.5', '52'] },
+          { size: 'S',  vals: ['46.5', '118', '27.5', '70', '21.5', '54.5'] },
+          { size: 'M',  vals: ['49', '124', '28.5', '72.5', '22.5', '57'] },
+          { size: 'L',  vals: ['51.5', '131', '29.5', '75', '23.5', '59.5'] },
+          { size: 'XL', vals: ['54', '137', '30.5', '77.5', '24.5', '62'] }
+        ]
+      },
+      bottoms: {
+        headers: ['WAIST', 'HIPS', 'OUTSEAM'],
+        rows: [
+          { size: 'XS', vals: ['27–29', '69–74', '41', '104', '40.5', '103'] },
+          { size: 'S',  vals: ['29–31', '74–79', '43', '109', '41.5', '105.5'] },
+          { size: 'M',  vals: ['31–33', '79–84', '45', '114', '42.5', '108'] },
+          { size: 'L',  vals: ['33–35', '84–89', '47', '119', '43.5', '110.5'] },
+          { size: 'XL', vals: ['35–38', '89–96', '49', '124.5', '44.5', '113'] }
+        ]
+      },
+      body: {
+        headers: ['BUST / CHEST', 'WAIST', 'HIPS'],
+        rows: [
+          { size: '4 (XS)',  vals: ['31', '78', '24', '60', '33', '83.5'], select: 'XS' },
+          { size: '6 (XS)',  vals: ['32', '80.5', '25', '62.5', '34', '86'], select: 'XS' },
+          { size: '8 (S)',   vals: ['33', '83', '26', '65', '35', '88.5'], select: 'S' },
+          { size: '10 (S)',  vals: ['35', '88', '28', '70', '37', '93.5'], select: 'S' },
+          { size: '12 (M)',  vals: ['37', '93', '30', '75', '39', '98.5'], select: 'M' },
+          { size: '14 (L)',  vals: ['39', '98', '31', '80', '41', '103.5'], select: 'L' },
+          { size: '16 (XL)', vals: ['41', '103', '33', '85', '43', '108.5'], select: 'XL' },
+          { size: '18 (XL)', vals: ['44', '110.5', '36', '92.5', '46', '116'], select: 'XL' }
+        ]
+      }
+    };
+
+    let activeSizeGuideTab = 'tops';
+
+    function renderSizeGuideTable(tabKey) {
+      activeSizeGuideTab = tabKey || 'tops';
+      const data = SIZE_GUIDES[activeSizeGuideTab] || SIZE_GUIDES.tops;
+      document.querySelectorAll('.sg-tab').forEach(btn => {
+        const isActive = btn.dataset.sgTab === activeSizeGuideTab;
+        btn.className = `sg-tab px-3.5 py-1.5 rounded-full text-[11px] font-medium tracking-wider uppercase transition ${
+          isActive ? 'bg-[#111111] text-white' : 'bg-black/5 text-[#111111] hover:bg-black/10'
+        }`;
+      });
+
+      const headerCells = data.headers.map(h => `<th colspan="2" class="py-2.5 px-3 text-center text-xs font-semibold tracking-wide border-l border-black/10">${h}</th>`).join('');
+      const subHeaders = data.headers.map(() => `<th class="py-2 px-3 text-center text-[11px] font-normal text-[#33322F] border-l border-black/10">INCHES</th><th class="py-2 px-3 text-center text-[11px] font-normal text-[#33322F]">CM</th>`).join('');
+      const bodyRows = data.rows.map(r => {
+        const pickSize = r.select || r.size;
+        const isSelected = pickSize === state.selectedSize;
+        const cells = r.vals.map((v, i) => `<td class="py-2.5 px-3 text-center text-xs ${i % 2 === 0 ? 'border-l border-black/10' : ''}">${v}</td>`).join('');
+        return `
+          <tr data-sg-pick="${pickSize}" class="border-t border-black/10 cursor-pointer transition ${isSelected ? 'bg-[#F2F1ED] font-semibold' : 'hover:bg-[#FAF9F6]'}">
+            <td class="py-2.5 px-3.5 text-xs font-medium whitespace-nowrap">${r.size}</td>
+            ${cells}
+          </tr>
+        `;
+      }).join('');
+
+      document.getElementById('sizeGuideTableWrap').innerHTML = `
+        <table class="w-full min-w-[520px] border-collapse text-[#111111]">
+          <thead>
+            <tr class="border-b border-black/10">
+              <th class="py-2.5 px-3.5 text-left text-xs font-semibold">Size</th>
+              ${headerCells}
+            </tr>
+            <tr class="border-b border-black/10 bg-[#FAF9F6]">
+              <th class="py-2 px-3.5"></th>
+              ${subHeaders}
+            </tr>
+          </thead>
+          <tbody>${bodyRows}</tbody>
+        </table>
+      `;
+    }
+
+    function openSizeGuide(mode) {
+      let tab = mode;
+      if (!tab || tab === 'auto') {
+        const p = getProduct(state.activeProductId);
+        tab = (p && p.category === 'BOTTOMS') ? 'bottoms' : 'tops';
+      }
+      renderSizeGuideTable(tab);
+      document.getElementById('sizeGuideModal').classList.remove('hidden');
+    }
+
+    document.getElementById('closeSizeGuideBtn').addEventListener('click', () => {
+      document.getElementById('sizeGuideModal').classList.add('hidden');
+    });
+    document.getElementById('sizeGuideModal').addEventListener('click', (e) => {
+      if (e.target.id === 'sizeGuideModal') document.getElementById('sizeGuideModal').classList.add('hidden');
+    });
+
+    document.addEventListener('click', (e) => {
+      const followBtn = e.target.closest('[data-follow-family]');
+      if (followBtn) {
+        showToast('Following @noted2self.official — welcome to the family');
+        return;
+      }
+      const openSg = e.target.closest('[data-open-size-guide]');
+      if (openSg) {
+        openSizeGuide(openSg.dataset.openSizeGuide);
+        return;
+      }
+      const sgTab = e.target.closest('[data-sg-tab]');
+      if (sgTab) {
+        renderSizeGuideTable(sgTab.dataset.sgTab);
+        return;
+      }
+      const sgRow = e.target.closest('[data-sg-pick]');
+      if (sgRow) {
+        state.selectedSize = sgRow.dataset.sgPick;
+        renderFittingRoom();
+        document.getElementById('sizeGuideModal').classList.add('hidden');
+        showToast(`Size ${state.selectedSize} selected from Size Guide`);
+      }
+    });
+
+    // Init
+    renderEditorialStrip();
+    renderHomeSections();
+    renderBlogSection();
+    renderCollection();
+    renderFittingRoom();
+    renderCart();
+    renderTestimonials();
+    startTestimonialTimer();
+    initPortugalMap();
+    lucide.createIcons();
+  
+    // Restore Impulse Transparent-to-Sticky Navbar over Hero
+    function syncImpulseNav() {
+      const nav = document.getElementById('mainNav');
+      const mega = document.getElementById('megaMenu');
+      const isHome = !document.getElementById('view-home').classList.contains('hidden');
+      const megaOpen = mega && mega.classList.contains('mega-open');
+      if (isHome && window.scrollY < 60 && !megaOpen) {
+        nav.classList.add('nav-transparent');
+        nav.classList.remove('nav-solid');
+      } else {
+        nav.classList.remove('nav-transparent');
+        nav.classList.add('nav-solid');
+      }
+    }
+    window.addEventListener('scroll', syncImpulseNav, { passive: true });
+    window.addEventListener('resize', syncImpulseNav, { passive: true });
+    document.addEventListener('click', () => setTimeout(syncImpulseNav, 40));
+    syncImpulseNav();
+
+  </script>
+</body>
+</html>
